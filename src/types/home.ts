@@ -5,6 +5,11 @@ export interface HomeAction {
   external?: boolean;
 }
 
+export interface HeroPillar {
+  title: string;
+  detail: string;
+}
+
 export interface HomeHeroContent {
   eyebrow: string;
   title: string;
@@ -13,6 +18,7 @@ export interface HomeHeroContent {
   primaryAction: HomeAction;
   secondaryAction: HomeAction;
   technologies: string[];
+  pillars: HeroPillar[];
 }
 
 export type TrustIconName =

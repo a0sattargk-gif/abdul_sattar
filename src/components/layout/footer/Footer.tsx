@@ -12,17 +12,17 @@ export default function Footer() {
 
   return (
     <footer className="relative overflow-hidden border-t border-navy-800 bg-navy-950 text-white">
-      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr_1fr]">
+      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+        <div className="grid gap-10 lg:grid-cols-[1.25fr_1.45fr_1.15fr] lg:gap-12">
           <FooterBrand />
 
-          <div className="grid gap-10 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-2 gap-6 sm:gap-8">
             {FOOTER_LINK_GROUPS.map((group) => (
               <FooterLinkGroup key={group.id} group={group} />
             ))}
           </div>
 
-          <div className="grid gap-10">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-1 lg:gap-9">
             <FooterContact />
             <FooterSocialLinks />
           </div>

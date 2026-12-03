@@ -1,6 +1,7 @@
 import { filter } from "@prismicio/client";
 
 import { createClient } from "@/prismicio";
+import { parseServiceTechnologies } from "@/services/parseTechnologies";
 import type { FeaturedService } from "@/types/home/featured-service";
 
 const HOME_SERVICE_LIMIT = 8;
@@ -29,17 +30,8 @@ export async function getFeaturedServices(): Promise<FeaturedService[]> {
     .filter((service) => Boolean(service.uid))
     .slice(0, HOME_SERVICE_LIMIT)
     .map((service) => {
-      const technologies = Array.from(
-        new Set(
-          service.data.technologies.flatMap((item) =>
-            item.technology
-              ? item.technology
-                  .split(/[\r\n,]+/)
-                  .map((t) => t.trim())
-                  .filter(Boolean)
-              : [],
-          ),
-        ),
+      const technologies = parseServiceTechnologies(
+        service.data.technologies,
       ).slice(0, 4);
 
       return {

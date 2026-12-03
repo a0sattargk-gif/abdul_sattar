@@ -5,18 +5,20 @@ import StudioEngagement from "@/components/about/engagement/StudioEngagement";
 import AboutHero from "@/components/about/hero/AboutHero";
 import CareerJourney from "@/components/about/journey/CareerJourney";
 import CoreStrengths from "@/components/about/strengths/CoreStrengths";
+import JsonLdScript from "@/components/shared/JsonLdScript";
+import { buildAboutJsonLd } from "@/lib/seo/jsonLd";
 
 export const metadata: Metadata = {
-  title: "About Sattar Web Studio | Software Engineering & Digital Product Agency",
+  title: "About Our Agency",
   description:
-    "Discover how Sattar Web Studio partners with ambitious founders and enterprises to architect scalable Next.js, SaaS, Shopify, WordPress, and cloud systems.",
+    "Discover how Sattar Web Studio partners with founders and enterprises to architect scalable Next.js, SaaS, Shopify, WordPress, and cloud systems.",
 
   alternates: {
     canonical: "/about",
   },
 
   openGraph: {
-    title: "About Sattar Web Studio | Digital Product & Engineering Agency",
+    title: "About Our Agency | Sattar Web Studio",
     description:
       "Senior-led software engineering, full-cycle product delivery, Shopify & WordPress solutions, and cloud infrastructure by Sattar Web Studio.",
     type: "website",
@@ -32,43 +34,10 @@ export const metadata: Metadata = {
   },
 };
 
-const aboutJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "ProfessionalService",
-      "@id": "https://sattarwebstudio.com/#service",
-      name: "Sattar Web Studio",
-      alternateName: "Sattar Web Studio Agency",
-      description:
-        "Senior-led software engineering agency building scalable SaaS platforms, custom Next.js web apps, Shopify storefronts, WordPress sites, and cloud infrastructure.",
-      url: "https://sattarwebstudio.com",
-      logo: "https://sattarwebstudio.com/images/logo.png",
-      knowsAbout: [
-        "Software Architecture",
-        "Full-Stack Web Development",
-        "System Design",
-        "React",
-        "Next.js",
-        "Node.js",
-        "NestJS",
-        "TypeScript",
-        "Shopify",
-        "WordPress",
-        "PostgreSQL",
-        "Cloud Infrastructure",
-      ],
-    },
-  ],
-};
-
 export default function AboutPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
-      />
+      <JsonLdScript data={buildAboutJsonLd()} />
       <AboutHero />
       <CareerJourney />
       <CoreStrengths />

@@ -8,9 +8,9 @@ import {
 } from "@/constants/email";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Sattar Web Studio",
+  title: "Terms of Service",
   description:
-    "Terms of Service for Sattar Web Studio. Detailed terms governing software engineering, system architecture, consulting engagements, and client deliverables.",
+    "Terms of Service for Sattar Web Studio governing software engineering, system architecture, consulting engagements, and client deliverables.",
   alternates: {
     canonical: "/terms",
   },

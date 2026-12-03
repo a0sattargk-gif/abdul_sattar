@@ -1,8 +1,26 @@
 import Link from "next/link";
 import { PrismicNextLink } from "@prismicio/next";
-import { PrismicRichText } from "@prismicio/react";
+import { PrismicRichText, type JSXMapSerializer } from "@prismicio/react";
 
 import type { ServiceDocument } from "../../../prismicio-types";
+
+const ctaDescComponents: JSXMapSerializer = {
+  paragraph: ({ children }) => (
+    <p className="text-sm leading-relaxed text-navy-200 sm:text-base not-first:mt-2">
+      {children}
+    </p>
+  ),
+  strong: ({ children }) => (
+    <strong className="font-bold text-white">{children}</strong>
+  ),
+  em: ({ children }) => <em className="italic">{children}</em>,
+  list: ({ children }) => (
+    <ul className="mx-auto mt-3 max-w-lg list-disc space-y-1.5 pl-5 text-left text-sm text-navy-200">
+      {children}
+    </ul>
+  ),
+  listItem: ({ children }) => <li className="[&_p]:inline">{children}</li>,
+};
 
 interface ServiceCTAProps {
   service: ServiceDocument;
@@ -33,8 +51,11 @@ export default function ServiceCTA({ service }: ServiceCTAProps) {
             </h2>
 
             {hasCustomDesc ? (
-              <div className="mt-4 text-sm leading-relaxed text-navy-200 sm:text-base [&_p]:leading-relaxed">
-                <PrismicRichText field={ctaData?.cta_description} />
+              <div className="mt-4">
+                <PrismicRichText
+                  field={ctaData?.cta_description}
+                  components={ctaDescComponents}
+                />
               </div>
             ) : (
               <p className="mt-4 text-sm leading-relaxed text-navy-200 sm:text-base">

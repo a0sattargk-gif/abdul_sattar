@@ -10,18 +10,21 @@ export default function FooterContact() {
         Contact
       </h2>
 
-      <dl className="mt-5 grid gap-4">
+      <dl className="mt-5 grid gap-3.5">
         {FOOTER_CONTACT_ITEMS.map((contactItem) => (
-          <div key={contactItem.id}>
+          <div
+            key={contactItem.id}
+            className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5"
+          >
             <dt className="text-xs font-semibold uppercase tracking-wider text-navy-300">
-              {contactItem.label}
+              {contactItem.label}:
             </dt>
 
-            <dd className="mt-1 text-sm leading-6 text-white">
+            <dd className="text-sm leading-6 text-white">
               {contactItem.href ? (
                 <a
                   href={contactItem.href}
-                  className="rounded-md transition-colors duration-200 hover:text-emerald-brand-500"
+                  className="break-all rounded-md transition-colors duration-200 hover:text-emerald-brand-500 sm:break-normal"
                 >
                   {contactItem.value}
                 </a>

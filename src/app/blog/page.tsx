@@ -5,12 +5,17 @@ import BlogGrid from "@/components/blog/listing/BlogGrid";
 import BlogHero from "@/components/blog/listing/BlogHero";
 import FeaturedPost from "@/components/blog/listing/FeaturedPost";
 
+import JsonLdScript from "@/components/shared/JsonLdScript";
+import { buildBlogListingJsonLd } from "@/lib/seo/jsonLd";
 import { createClient } from "@/prismicio";
 
 export const metadata: Metadata = {
   title: "Blog",
   description:
-    "Practical articles about full-stack development, Next.js, React, Node.js, databases, architecture, and production software engineering.",
+    "Practical engineering articles on Next.js, React, Node.js, databases, system architecture, and production software delivery.",
+  alternates: {
+    canonical: "/blog",
+  },
 };
 
 export const revalidate = 60;
@@ -33,6 +38,7 @@ export default async function BlogPage() {
 
   return (
     <>
+      <JsonLdScript data={buildBlogListingJsonLd(posts)} />
       <BlogHero />
 
       {featuredPost && <FeaturedPost post={featuredPost} />}

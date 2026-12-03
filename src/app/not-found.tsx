@@ -14,7 +14,7 @@ import Card3D from "@/components/3d/Card3D";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "404 - Page Not Found | Sattar Web Studio",
+  title: "Page Not Found",
   description:
     "The page you are looking for could not be found. Explore projects, engineering services, or return to the homepage.",
   robots: {

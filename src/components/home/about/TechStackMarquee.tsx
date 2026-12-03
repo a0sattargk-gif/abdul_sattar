@@ -15,8 +15,8 @@ interface MarqueeRowProps {
 function TechChip({ tech }: { tech: TechItem }) {
   return (
     <div className="group flex min-w-[220px] shrink-0 items-center gap-3.5 rounded-2xl border border-navy-200 bg-white px-4 py-3.5 shadow-[0_8px_22px_-10px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-brand-500/50 hover:shadow-[0_14px_28px_-10px_rgba(5,150,105,0.2)]">
-      <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-navy-950 text-white shadow-xs transition-colors duration-300 group-hover:bg-emerald-brand-600 group-hover:text-white">
-        <TechIcon name={tech.name} className="size-5" />
+      <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-navy-200/80 bg-navy-50/90 p-2 shadow-xs transition-colors duration-300 group-hover:border-emerald-brand-400/60 group-hover:bg-emerald-brand-50/50">
+        <TechIcon name={tech.name} className="size-7" />
       </div>
 
       <div className="min-w-0">

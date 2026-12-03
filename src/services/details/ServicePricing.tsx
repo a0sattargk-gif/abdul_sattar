@@ -8,11 +8,20 @@ interface ServicePricingProps {
   plans: ServiceDocument["data"]["pricing_plans"];
 }
 
-const lightFeatureComponents: JSXMapSerializer = {
-  listItem: ({ children }) => (
-    <li className="flex items-start gap-3 text-sm leading-relaxed text-navy-700">
+function createFeatureComponents(isFeatured: boolean): JSXMapSerializer {
+  const itemTextColor = isFeatured ? "text-navy-200" : "text-navy-700";
+  const iconColor = isFeatured
+    ? "text-emerald-brand-500"
+    : "text-emerald-brand-600";
+  const strongColor = isFeatured ? "text-white" : "text-navy-950";
+  const linkColor = isFeatured
+    ? "text-emerald-brand-400 hover:text-emerald-brand-300"
+    : "text-emerald-brand-700 hover:text-emerald-brand-800";
+
+  const CheckRow = ({ children }: { children: React.ReactNode }) => (
+    <div className={`flex items-start gap-3 text-sm leading-relaxed ${itemTextColor}`}>
       <svg
-        className="mt-1 size-4 shrink-0 text-emerald-brand-600"
+        className={`mt-1 size-4 shrink-0 ${iconColor}`}
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -25,48 +34,76 @@ const lightFeatureComponents: JSXMapSerializer = {
           d="M4.5 12.75l6 6 9-13.5"
         />
       </svg>
-      <span>{children}</span>
-    </li>
-  ),
-  list: ({ children }) => <ul className="space-y-3">{children}</ul>,
-  paragraph: ({ children }) => <p className="inline">{children}</p>,
-};
+      <div className="min-w-0 [&_p]:inline">{children}</div>
+    </div>
+  );
 
-const lightDescComponents: JSXMapSerializer = {
-  paragraph: ({ children }) => (
-    <p className="mt-2 text-sm leading-relaxed text-navy-600">{children}</p>
-  ),
-};
-
-const featuredFeatureComponents: JSXMapSerializer = {
-  listItem: ({ children }) => (
-    <li className="flex items-start gap-3 text-sm leading-relaxed text-navy-200">
-      <svg
-        className="mt-1 size-4 shrink-0 text-emerald-brand-500"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        aria-hidden="true"
+  return {
+    list: ({ children }) => <ul className="space-y-3">{children}</ul>,
+    oList: ({ children }) => <ol className="space-y-3">{children}</ol>,
+    listItem: ({ children }) => (
+      <li>
+        <CheckRow>{children}</CheckRow>
+      </li>
+    ),
+    oListItem: ({ children }) => (
+      <li>
+        <CheckRow>{children}</CheckRow>
+      </li>
+    ),
+    paragraph: ({ children }) => (
+      <div className="not-first:mt-2.5">
+        <CheckRow>{children}</CheckRow>
+      </div>
+    ),
+    strong: ({ children }) => (
+      <strong className={`font-bold ${strongColor}`}>{children}</strong>
+    ),
+    em: ({ children }) => <em className="italic">{children}</em>,
+    hyperlink: ({ node, children }) => (
+      <a
+        href={node.data.url}
+        target={
+          "target" in node.data && node.data.target ? node.data.target : undefined
+        }
+        rel={
+          "target" in node.data && node.data.target === "_blank"
+            ? "noopener noreferrer"
+            : undefined
+        }
+        className={`font-semibold underline underline-offset-4 ${linkColor}`}
       >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M4.5 12.75l6 6 9-13.5"
-        />
-      </svg>
-      <span>{children}</span>
-    </li>
-  ),
-  list: ({ children }) => <ul className="space-y-3">{children}</ul>,
-  paragraph: ({ children }) => <p className="inline">{children}</p>,
-};
+        {children}
+      </a>
+    ),
+  };
+}
 
-const featuredDescComponents: JSXMapSerializer = {
-  paragraph: ({ children }) => (
-    <p className="mt-2 text-sm leading-relaxed text-navy-300">{children}</p>
-  ),
-};
+function createDescComponents(isFeatured: boolean): JSXMapSerializer {
+  const textColor = isFeatured ? "text-navy-300" : "text-navy-600";
+  const strongColor = isFeatured ? "text-white" : "text-navy-900";
+
+  return {
+    paragraph: ({ children }) => (
+      <p className={`mt-2 text-sm leading-relaxed ${textColor}`}>{children}</p>
+    ),
+    list: ({ children }) => (
+      <ul className={`mt-2 list-disc space-y-1 pl-5 text-sm ${textColor}`}>
+        {children}
+      </ul>
+    ),
+    listItem: ({ children }) => <li>{children}</li>,
+    strong: ({ children }) => (
+      <strong className={`font-semibold ${strongColor}`}>{children}</strong>
+    ),
+    em: ({ children }) => <em className="italic">{children}</em>,
+  };
+}
+
+const lightFeatureComponents = createFeatureComponents(false);
+const featuredFeatureComponents = createFeatureComponents(true);
+const lightDescComponents = createDescComponents(false);
+const featuredDescComponents = createDescComponents(true);
 
 export default function ServicePricing({ plans }: ServicePricingProps) {
   const visiblePlans = plans.filter(

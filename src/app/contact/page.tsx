@@ -3,17 +3,22 @@ import type { Metadata } from "next";
 import ContactDetails from "@/components/contact/details/ContactDetails";
 import ContactForm from "@/components/contact/form/ContactForm";
 import ContactHero from "@/components/contact/hero/ContactHero";
+import JsonLdScript from "@/components/shared/JsonLdScript";
+import { buildContactJsonLd } from "@/lib/seo/jsonLd";
 
 export const metadata: Metadata = {
   title: "Contact",
-
   description:
-    "Discuss a full-stack web, mobile, SaaS, API, dashboard, or software architecture project.",
+    "Start a conversation with Sattar Web Studio about your web platform, mobile app, SaaS product, API, or software architecture project.",
+  alternates: {
+    canonical: "/contact",
+  },
 };
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLdScript data={buildContactJsonLd()} />
       <ContactHero />
 
       <section

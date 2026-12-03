@@ -1,24 +1,24 @@
 import type { HomeHeroContent } from "@/types/home";
 
 export const HOME_HERO_CONTENT: HomeHeroContent = {
-  eyebrow: "Digital Product & Engineering Agency",
+  eyebrow: "Precision Code. Scalable Architecture.",
 
-  title: "Software engineering for",
-  highlightedText: "mission-critical, scalable digital products.",
+  title: "We engineer digital products",
+  highlightedText: "built for speed, scale, and growth.",
 
   description:
-    "We are Sattar Web Studio — an agile digital product and software engineering agency. We architect and build scalable web platforms, resilient APIs, and high-performance digital systems for startups and forward-thinking enterprises.",
+    "From custom SaaS & Next.js web platforms to Shopify, WordPress, and cloud APIs—Sattar Web Studio turns ambitious ideas into reliable production software.",
 
   primaryAction: {
-    label: "View Selected Work",
-    href: "/projects",
-    ariaLabel: "View selected projects by Sattar Web Studio",
+    label: "Start a Project",
+    href: "/contact",
+    ariaLabel: "Contact Sattar Web Studio to start a software project",
   },
 
   secondaryAction: {
-    label: "Discuss a Project",
-    href: "/contact",
-    ariaLabel: "Contact Sattar Web Studio to discuss a project",
+    label: "View Selected Work",
+    href: "/projects",
+    ariaLabel: "View selected projects by Sattar Web Studio",
   },
 
   technologies: [
@@ -30,5 +30,24 @@ export const HOME_HERO_CONTENT: HomeHeroContent = {
     "WordPress",
     "PostgreSQL",
     "System Design",
+  ],
+
+  pillars: [
+    {
+      title: "Web & SaaS Apps",
+      detail: "Next.js, React & TypeScript",
+    },
+    {
+      title: "Backend & APIs",
+      detail: "Node.js, .NET & PostgreSQL",
+    },
+    {
+      title: "E-Commerce & CMS",
+      detail: "Shopify & Custom WordPress",
+    },
+    {
+      title: "Cloud & Delivery",
+      detail: "AWS, CI/CD & Code Ownership",
+    },
   ],
 };

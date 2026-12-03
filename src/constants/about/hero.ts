@@ -2,37 +2,33 @@ import type { AboutHeroContent } from "@/types/about";
 
 export const ABOUT_HERO_CONTENT: AboutHeroContent = {
   eyebrow: "About Sattar Web Studio",
-  statusBadge: "Q2–Q3 Partner Capacity Open",
 
-  title: "An engineering-first agency built for",
-  highlightedText: "clarity, speed, and longevity.",
+  title: "Senior-led engineering built for",
+  highlightedText: "speed, clarity, and scale.",
 
   description:
-    "Sattar Web Studio is an independent digital product and software engineering agency. We help founders, e-commerce brands, and growing companies turn complex technical roadmaps into fast, maintainable web applications and commerce platforms.",
-
-  secondaryDescription:
-    "Unlike bloated traditional agencies, every engagement at Sattar Web Studio is led directly by senior engineers—combining clean architecture, transparent weekly sprints, and zero vendor lock-in.",
+    "We help founders and growing brands ship fast, maintainable web apps, SaaS platforms, and commerce systems—with zero agency bloat.",
 
   studioPillars: [
     {
       code: "01",
-      title: "Architecture & Product Discovery",
-      detail: "System blueprints, data modeling & technical scoping before a single line is billed.",
+      title: "Architecture & Scoping",
+      detail: "System blueprints and data models mapped before sprint one.",
     },
     {
       code: "02",
-      title: "Custom Web, SaaS & Mobile Systems",
-      detail: "React, Next.js, TypeScript, Node.js & PostgreSQL engineered for long-term scale.",
+      title: "Web, SaaS & Mobile",
+      detail: "Next.js, React, TypeScript & Node.js engineered to scale.",
     },
     {
       code: "03",
-      title: "Shopify & WordPress Platforms",
-      detail: "High-converting storefronts, headless builds & custom theme engineering.",
+      title: "Shopify & WordPress",
+      detail: "Custom storefronts and headless builds tuned for conversion.",
     },
     {
       code: "04",
-      title: "Cloud Ops & Complete IP Handover",
-      detail: "Automated CI/CD, observability, and 100% client-owned codebases.",
+      title: "Cloud & IP Ownership",
+      detail: "Automated CI/CD pipelines with 100% client-owned code.",
     },
   ],
 
@@ -53,13 +49,13 @@ export const ABOUT_HERO_CONTENT: AboutHeroContent = {
       id: "deployments",
       value: "15+",
       label: "Systems Shipped",
-      sublabel: "SaaS, Web & Commerce",
+      sublabel: "SaaS & Commerce",
     },
     {
       id: "velocity",
       value: "Weekly",
       label: "Sprint Releases",
-      sublabel: "Staging & Live Demos",
+      sublabel: "Live Staging",
     },
     {
       id: "ownership",

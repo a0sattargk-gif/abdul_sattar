@@ -1,51 +1,99 @@
-import Card3D from "@/components/3d/Card3D";
+"use client";
+
+import { m, useReducedMotion } from "framer-motion";
 import type { StrengthIconName, StrengthItem } from "@/types/about";
 
 interface StrengthCardProps {
   item: StrengthItem;
+  index: number;
+  isHovered: boolean;
+  onHover: () => void;
 }
 
-export default function StrengthCard({ item }: StrengthCardProps) {
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+
+export default function StrengthCard({
+  item,
+  index,
+  isHovered,
+  onHover,
+}: StrengthCardProps) {
+  const shouldReduceMotion = useReducedMotion();
+  const code = String(item.order).padStart(2, "0");
+
   return (
-    <Card3D className="group flex h-full flex-col justify-between rounded-2xl border border-navy-200 bg-white p-6 shadow-[0_14px_35px_-12px_rgba(15,23,42,0.08)] transition-all duration-300 hover:border-emerald-brand-500/50 hover:shadow-[0_22px_50px_-14px_rgba(15,23,42,0.14)] sm:p-7">
-      <div>
-        <div className="grid size-11 place-items-center rounded-xl bg-navy-950 text-white transition-colors duration-300 group-hover:bg-emerald-brand-600">
-          <StrengthIcon icon={item.icon} />
+    <m.article
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{
+        duration: 0.45,
+        delay: shouldReduceMotion ? 0 : index * 0.08,
+        ease: EASE_OUT,
+      }}
+      onMouseEnter={onHover}
+      onFocus={onHover}
+      className="group relative flex h-full overflow-hidden rounded-2xl border border-navy-200 bg-white p-5 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.08)] transition-colors duration-200 hover:border-navy-300 sm:p-6"
+    >
+      {/* Shared Framer Motion Hover Highlight */}
+      {isHovered && (
+        <m.span
+          layoutId="strength-hover-surface"
+          aria-hidden="true"
+          transition={
+            shouldReduceMotion
+              ? { duration: 0 }
+              : { type: "spring", stiffness: 320, damping: 30 }
+          }
+          className="pointer-events-none absolute inset-0 rounded-2xl border border-emerald-brand-500/35 bg-gradient-to-br from-emerald-brand-50/45 via-white to-navy-50/60"
+        />
+      )}
+
+      <div className="relative z-10 flex w-full flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
+        {/* Left Icon & Index Rail */}
+        <div className="flex items-center justify-between sm:flex-col sm:items-center sm:gap-3">
+          <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-navy-950 text-white shadow-xs transition-colors duration-200 group-hover:bg-emerald-brand-600">
+            <StrengthIcon icon={item.icon} />
+          </div>
+
+          <span
+            aria-hidden="true"
+            className="hidden h-6 w-px bg-navy-200 transition-colors duration-200 group-hover:bg-emerald-brand-300 sm:block"
+          />
+
+          <span className="font-mono text-xs font-bold tracking-[0.14em] text-navy-400 transition-colors duration-200 group-hover:text-emerald-brand-700">
+            {code}
+          </span>
         </div>
 
-        <h3 className="mt-5 text-lg font-extrabold tracking-tight text-navy-950">
-          {item.title}
-        </h3>
+        {/* Right Content Area */}
+        <div className="flex min-w-0 flex-1 flex-col justify-between">
+          <div>
+            <h3 className="text-lg font-extrabold tracking-tight text-navy-950 sm:text-xl">
+              {item.title}
+            </h3>
 
-        <p className="mt-2 text-sm leading-relaxed text-navy-700">
-          {item.description}
-        </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-navy-700">
+              {item.description}
+            </p>
+          </div>
 
-        {/* Tangible Client Takeaway */}
-        <div className="mt-4 rounded-xl border border-navy-200 border-l-4 border-l-emerald-brand-600 bg-navy-50/80 p-3.5">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-brand-700">
-            Client Impact
-          </p>
-          <p className="mt-1 text-xs font-semibold leading-relaxed text-navy-950">
-            {item.clientBenefit}
-          </p>
+          <ul
+            className="mt-4 flex flex-wrap gap-1.5 border-t border-navy-200/75 pt-3.5"
+            aria-label={`${item.title} standards`}
+          >
+            {item.points.map((point) => (
+              <li
+                key={point}
+                className="rounded-lg border border-navy-200/80 bg-navy-50/90 px-2.5 py-1 font-mono text-[11px] font-semibold text-navy-800 transition-colors duration-200 group-hover:border-emerald-brand-200 group-hover:bg-white"
+              >
+                {point}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-
-      <ul className="mt-6 space-y-2 border-t border-navy-200 pt-4" aria-label={`${item.title} standards`}>
-        {item.points.map((point) => (
-          <li
-            key={point}
-            className="flex items-center gap-2 text-xs font-semibold text-navy-800"
-          >
-            <span aria-hidden="true" className="text-emerald-brand-700 font-bold">
-              ✓
-            </span>
-            <span>{point}</span>
-          </li>
-        ))}
-      </ul>
-    </Card3D>
+    </m.article>
   );
 }
 

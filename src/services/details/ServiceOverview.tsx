@@ -8,12 +8,17 @@ interface ServiceOverviewProps {
 
 const overviewComponents: JSXMapSerializer = {
   paragraph: ({ children }) => (
-    <p className="text-base sm:text-lg leading-relaxed text-navy-700">
+    <p className="text-base leading-relaxed text-navy-700 sm:text-lg">
       {children}
     </p>
   ),
+  heading1: ({ children }) => (
+    <h2 className="mt-8 mb-4 text-2xl font-extrabold tracking-tight text-navy-950 sm:text-3xl">
+      {children}
+    </h2>
+  ),
   heading2: ({ children }) => (
-    <h2 className="mt-8 mb-4 text-2xl sm:text-3xl font-extrabold tracking-tight text-navy-950">
+    <h2 className="mt-8 mb-4 text-2xl font-extrabold tracking-tight text-navy-950 sm:text-3xl">
       {children}
     </h2>
   ),
@@ -22,14 +27,49 @@ const overviewComponents: JSXMapSerializer = {
       {children}
     </h3>
   ),
+  heading4: ({ children }) => (
+    <h4 className="mt-5 mb-2 text-lg font-bold tracking-tight text-navy-950">
+      {children}
+    </h4>
+  ),
   list: ({ children }) => (
-    <ul className="my-4 space-y-2 pl-6 list-disc text-navy-700">{children}</ul>
+    <ul className="my-4 list-disc space-y-2 pl-6 text-navy-700">{children}</ul>
+  ),
+  oList: ({ children }) => (
+    <ol className="my-4 list-decimal space-y-2 pl-6 text-navy-700">
+      {children}
+    </ol>
   ),
   listItem: ({ children }) => (
-    <li className="leading-relaxed">{children}</li>
+    <li className="leading-relaxed [&_p]:inline">{children}</li>
+  ),
+  oListItem: ({ children }) => (
+    <li className="leading-relaxed [&_p]:inline">{children}</li>
   ),
   strong: ({ children }) => (
     <strong className="font-bold text-navy-950">{children}</strong>
+  ),
+  em: ({ children }) => <em className="italic text-navy-800">{children}</em>,
+  hyperlink: ({ node, children }) => (
+    <a
+      href={node.data.url}
+      target={
+        "target" in node.data && node.data.target ? node.data.target : undefined
+      }
+      rel={
+        "target" in node.data && node.data.target === "_blank"
+          ? "noopener noreferrer"
+          : undefined
+      }
+      className="font-semibold text-emerald-brand-700 underline decoration-emerald-brand-400 underline-offset-4 transition-colors hover:text-emerald-brand-800"
+    >
+      {children}
+    </a>
+  ),
+  preformatted: ({ children }) => (
+    <pre className="my-4 overflow-x-auto rounded-xl border border-navy-200 bg-navy-950 p-4 font-mono text-xs leading-relaxed text-navy-100">
+      <code>{children}</code>
+    </pre>
   ),
 };
 

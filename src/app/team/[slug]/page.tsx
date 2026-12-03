@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 
+import JsonLdScript from "@/components/shared/JsonLdScript";
 import TeamAvatar from "@/components/team/TeamAvatar";
 import TeamCard from "@/components/team/TeamCard";
 import {
@@ -10,6 +11,7 @@ import {
   getOtherTeamMembers,
   getTeamMemberBySlug,
 } from "@/constants/team";
+import { buildTeamMemberJsonLd } from "@/lib/seo/jsonLd";
 
 interface TeamMemberPageProps {
   params: Promise<{
@@ -38,13 +40,13 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${member.name} — ${member.role} | Sattar Web Studio`,
+    title: `${member.name} (${member.badge})`,
     description: member.shortBio,
     alternates: {
       canonical: `/team/${member.slug}`,
     },
     openGraph: {
-      title: `${member.name} — ${member.role} | Sattar Web Studio`,
+      title: `${member.name} (${member.badge}) | Sattar Web Studio`,
       description: member.shortBio,
       type: "profile",
       url: `/team/${member.slug}`,
@@ -72,6 +74,7 @@ export default async function TeamMemberPage({ params }: TeamMemberPageProps) {
 
   return (
     <>
+      <JsonLdScript data={buildTeamMemberJsonLd(member)} />
       {/* Profile Hero Band (30% Deep Navy Contrast Anchor) */}
       <section
         aria-labelledby="team-member-heading"
@@ -116,9 +119,11 @@ export default async function TeamMemberPage({ params }: TeamMemberPageProps) {
           {/* 12-Col Hero Grid */}
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
             {/* Avatar / Portrait Frame */}
-            <div className="lg:col-span-4">
-              <div className="group mx-auto aspect-[4/5] max-w-sm overflow-hidden rounded-3xl border border-navy-800 bg-navy-900 shadow-[0_24px_60px_-14px_rgba(2,6,23,0.7)]">
-                <TeamAvatar member={member} size="detail" priority />
+            <div className="flex justify-center lg:col-span-4">
+              <div className="group flex size-56 items-center justify-center rounded-3xl border border-navy-800 bg-navy-900/80 p-5 shadow-[0_24px_60px_-14px_rgba(2,6,23,0.7)] sm:size-64">
+                <div className="relative size-full overflow-hidden rounded-full ring-2 ring-emerald-brand-500/40 shadow-xl">
+                  <TeamAvatar member={member} size="detail" priority />
+                </div>
               </div>
             </div>
 
@@ -277,7 +282,7 @@ export default async function TeamMemberPage({ params }: TeamMemberPageProps) {
                         {group.items.map((skill) => (
                           <li
                             key={skill}
-                            className="rounded-lg border border-navy-200 bg-navy-50 px-3 py-1.5 font-mono text-xs font-semibold text-navy-900"
+                            className="rounded-lg border border-emerald-brand-200 bg-emerald-brand-50 px-3 py-1.5 font-mono text-xs font-semibold text-emerald-brand-800"
                           >
                             {skill}
                           </li>

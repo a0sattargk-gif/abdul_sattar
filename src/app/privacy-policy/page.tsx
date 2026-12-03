@@ -8,7 +8,7 @@ import {
 } from "@/constants/email";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Sattar Web Studio",
+  title: "Privacy Policy",
   description:
     "Privacy Policy for Sattar Web Studio. Learn how we handle project inquiries, client data, analytics, cookies, and privacy rights.",
   alternates: {

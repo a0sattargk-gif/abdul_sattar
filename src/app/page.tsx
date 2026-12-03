@@ -6,21 +6,23 @@ import SelectedWorkSection from "@/components/home/selected-work/SelectedWorkSec
 import CapabilitiesSection from "@/components/home/capabilities/CapabilitiesSection";
 import AboutSection from "@/components/home/about/AboutSection";
 import CTASection from "@/components/home/cta/CTASection";
+import JsonLdScript from "@/components/shared/JsonLdScript";
+import { buildHomeJsonLd } from "@/lib/seo/jsonLd";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Sattar Web Studio | Digital Product & Software Engineering Agency",
+    absolute: "Sattar Web Studio | Digital Product & Engineering Agency",
   },
 
   description:
-    "Sattar Web Studio is a full-cycle software engineering and digital product agency building scalable web platforms, Shopify & WordPress solutions, mobile apps, APIs, and cloud systems.",
+    "Full-cycle software engineering agency building scalable web platforms, Shopify & WordPress solutions, mobile apps, APIs, and cloud systems.",
 
   alternates: {
     canonical: "/",
   },
 
   openGraph: {
-    title: "Sattar Web Studio | Digital Product & Software Engineering Agency",
+    title: "Sattar Web Studio | Digital Product & Engineering Agency",
     description:
       "Full-cycle digital product and software engineering agency delivering scalable web, mobile, e-commerce, and cloud solutions.",
     type: "website",
@@ -33,6 +35,7 @@ export const revalidate = 60;
 export default function HomePage() {
   return (
     <>
+      <JsonLdScript data={buildHomeJsonLd()} />
       <Hero />
       <SelectedWorkSection />
       <CapabilitiesSection />

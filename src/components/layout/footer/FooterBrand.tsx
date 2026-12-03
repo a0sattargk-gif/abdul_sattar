@@ -1,8 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { FOOTER_PRIMARY_CTA } from "@/constants/footer";
-
 export default function FooterBrand() {
   return (
     <div className="max-w-sm">
@@ -36,12 +34,12 @@ export default function FooterBrand() {
         backend APIs, and resilient cloud products for ambitious brands.
       </p>
 
-      <Link
+      {/* <Link
         href={FOOTER_PRIMARY_CTA.href}
         className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-emerald-brand-600 px-5 py-2.5 text-sm font-bold text-white shadow-[0_10px_24px_-6px_rgba(5,150,105,0.45)] transition duration-200 hover:-translate-y-0.5 hover:bg-emerald-brand-700"
       >
         {FOOTER_PRIMARY_CTA.label}
-      </Link>
+      </Link> */}
     </div>
   );
 }

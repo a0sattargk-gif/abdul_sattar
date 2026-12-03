@@ -48,32 +48,7 @@ export const FOOTER_LINK_GROUPS: FooterLinkGroup[] = [
       },
     ],
   },
-  {
-    id: "capabilities",
-    title: "Capabilities",
-    links: [
-      {
-        id: "core-services",
-        label: "Engineering Services",
-        href: "/services",
-      },
-      {
-        id: "case-studies",
-        label: "Project Case Studies",
-        href: "/projects",
-      },
-      {
-        id: "architecture-journey",
-        label: "Experience & Journey",
-        href: "/about",
-      },
-      {
-        id: "technical-insights",
-        label: "Technical Articles",
-        href: "/blog",
-      },
-    ],
-  },
+  
   {
     id: "legal-info",
     title: "Legal & Info",

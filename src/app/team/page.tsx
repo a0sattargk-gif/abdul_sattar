@@ -3,14 +3,16 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import Card3D from "@/components/3d/Card3D";
+import JsonLdScript from "@/components/shared/JsonLdScript";
 import TeamAvatar from "@/components/team/TeamAvatar";
 import TeamCard from "@/components/team/TeamCard";
 import { TEAM_MEMBERS } from "@/constants/team";
+import { buildTeamJsonLd } from "@/lib/seo/jsonLd";
 
 export const metadata: Metadata = {
-  title: "Our Team | Sattar Web Studio",
+  title: "Our Team",
   description:
-    "Meet the leadership and senior software engineering team at Sattar Web Studio: CEO Abdul Sattar alongside dedicated MERN Stack, Shopify & Next.js, and .NET engineers.",
+    "Meet the leadership and engineering team at Sattar Web Studio: CEO Abdul Sattar and specialists in MERN, Shopify, Next.js, and .NET.",
   alternates: {
     canonical: "/team",
   },
@@ -37,33 +39,33 @@ export default function TeamPage() {
 
   return (
     <>
+      <JsonLdScript data={buildTeamJsonLd(TEAM_MEMBERS)} />
       {/* Hero Section */}
       <section
         aria-labelledby="team-page-heading"
-        className="relative overflow-hidden border-b border-navy-200 bg-white py-16 sm:py-20 lg:py-24"
+        className="relative overflow-hidden border-b border-navy-200 bg-white py-14 sm:py-16 lg:py-20"
       >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 cyber-grid opacity-60"
         />
 
-        <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <div className="inline-flex items-center rounded-full border border-navy-200 bg-navy-50 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-navy-950">
-            Studio Leadership &amp; Engineers
+            Our Team
           </div>
 
           <h1
             id="team-page-heading"
-            className="mt-6 text-4xl font-extrabold tracking-tight text-navy-950 sm:text-5xl lg:text-6xl"
+            className="mt-5 text-4xl font-extrabold tracking-tight text-navy-950 sm:text-5xl"
           >
-            Senior engineers behind{" "}
+            The engineers behind{" "}
             <span className="text-emerald-brand-600">Sattar Web Studio</span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-navy-700 sm:text-lg">
-            No sales layers or outsourced handoffs. Every project is led by our
-            founder and shipped directly by specialists across full-stack MERN,
-            Shopify, Next.js, and .NET engineering.
+          <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-navy-700 sm:text-lg">
+            Senior-led engineering across full-stack web, e-commerce, and
+            enterprise software.
           </p>
         </div>
       </section>
@@ -71,25 +73,20 @@ export default function TeamPage() {
       {/* Featured Leadership: CEO Spotlight */}
       <section
         aria-labelledby="leadership-heading"
-        className="border-b border-navy-200 bg-navy-50 py-16 sm:py-20"
+        className="border-b border-navy-200 bg-navy-50 py-14 sm:py-16"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-navy-200 pb-5">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-brand-700">
-                Executive Leadership
-              </p>
-              <h2
-                id="leadership-heading"
-                className="mt-2 text-2xl font-extrabold tracking-tight text-navy-950 sm:text-3xl"
-              >
-                Founder &amp; CEO
-              </h2>
-            </div>
-
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-navy-600">
-              Architectural Oversight
-            </span>
+          <div className="mb-8 flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="h-px w-8 bg-emerald-brand-600"
+            />
+            <h2
+              id="leadership-heading"
+              className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-brand-700"
+            >
+              Leadership
+            </h2>
           </div>
 
           <article className="group">
@@ -98,20 +95,27 @@ export default function TeamPage() {
               aria-label={`View ${ceo.name}'s profile — ${ceo.role}`}
               className="block rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand-600 focus-visible:ring-offset-4"
             >
-              <Card3D maxTilt={3} scale={1.008} depth={12}>
+              <Card3D maxTilt={2.5} scale={1.006} depth={10}>
                 <div className="overflow-hidden rounded-3xl border border-navy-200 bg-white shadow-[0_20px_50px_-14px_rgba(15,23,42,0.12)] transition-all duration-300 group-hover:border-navy-950">
                   <div className="grid items-stretch lg:grid-cols-12">
                     {/* Portrait Stage */}
-                    <div className="relative min-h-[320px] overflow-hidden border-b border-navy-200 bg-navy-950 lg:col-span-5 lg:min-h-[400px] lg:border-b-0 lg:border-r">
-                      <TeamAvatar member={ceo} size="detail" priority />
+                    <div className="relative flex flex-col items-center justify-center overflow-hidden border-b border-navy-200 bg-navy-950 p-8 sm:p-10 lg:col-span-4 lg:border-b-0 lg:border-r">
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:28px_28px]"
+                      />
 
-                      <span className="absolute left-5 top-5 z-10 inline-flex items-center rounded-lg bg-emerald-brand-600 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm">
+                      <span className="absolute left-5 top-5 z-10 inline-flex items-center rounded-full bg-emerald-brand-600 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm">
                         {ceo.badge}
                       </span>
+
+                      <div className="relative mt-4 size-44 overflow-hidden rounded-full ring-2 ring-white/20 shadow-[0_20px_45px_-12px_rgba(0,0,0,0.75)] transition-all duration-300 group-hover:ring-emerald-brand-500 sm:size-48">
+                        <TeamAvatar member={ceo} size="detail" priority />
+                      </div>
                     </div>
 
                     {/* CEO Overview */}
-                    <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7 lg:p-10">
+                    <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-8 lg:p-10">
                       <div>
                         <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-brand-700">
                           {ceo.role}
@@ -121,33 +125,28 @@ export default function TeamPage() {
                           {ceo.name}
                         </h3>
 
-                        <p className="mt-4 text-base leading-7 text-navy-700">
+                        <p className="mt-4 max-w-2xl text-base leading-7 text-navy-700">
                           {ceo.shortBio}
                         </p>
 
-                        <div className="mt-6">
-                          <p className="text-xs font-bold uppercase tracking-[0.16em] text-navy-600">
-                            Core Engineering &amp; Architecture Stack
-                          </p>
-                          <ul
-                            className="mt-3 flex flex-wrap gap-2"
-                            aria-label={`${ceo.name} core skills`}
-                          >
-                            {ceo.coreSkills.slice(0, 10).map((skill) => (
-                              <li
-                                key={skill}
-                                className="rounded-lg border border-navy-200 bg-navy-50 px-3 py-1 font-mono text-xs font-semibold text-navy-900"
-                              >
-                                {skill}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+                        <ul
+                          className="mt-6 flex flex-wrap gap-2"
+                          aria-label={`${ceo.name} core skills`}
+                        >
+                          {ceo.coreSkills.slice(0, 5).map((skill) => (
+                            <li
+                              key={skill}
+                              className="rounded-lg border border-emerald-brand-200 bg-emerald-brand-50 px-3 py-1 font-mono text-xs font-semibold text-emerald-brand-800 transition-colors duration-200 group-hover:border-emerald-brand-300 group-hover:bg-emerald-brand-100/80"
+                            >
+                              {skill}
+                            </li>
+                          ))}
+                        </ul>
                       </div>
 
                       <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-navy-200 pt-5">
                         <span className="inline-flex items-center gap-2 rounded-xl bg-navy-950 px-5 py-2.5 text-sm font-bold text-white transition-all duration-200 group-hover:bg-emerald-brand-600">
-                          <span>View Executive Profile</span>
+                          <span>View Profile</span>
                           <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </span>
 
@@ -167,26 +166,32 @@ export default function TeamPage() {
       {/* Core Engineering Team Grid */}
       <section
         aria-labelledby="specialists-heading"
-        className="border-b border-navy-200 bg-white py-16 sm:py-20 lg:py-24"
+        className="border-b border-navy-200 bg-white py-14 sm:py-16 lg:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-brand-700">
-              Engineering Pod
-            </p>
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="h-px w-8 bg-emerald-brand-600"
+              />
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-brand-700">
+                Engineering Team
+              </p>
+            </div>
             <h2
               id="specialists-heading"
-              className="mt-2 text-2xl font-extrabold tracking-tight text-navy-950 sm:text-3xl lg:text-4xl"
+              className="mt-3 text-2xl font-extrabold tracking-tight text-navy-950 sm:text-3xl"
             >
-              Dedicated full-stack &amp; platform specialists
+              Core Specialists
             </h2>
-            <p className="mt-3 text-base leading-7 text-navy-700">
-              Select any team member below to view their full technical skill
-              matrix, deliverables, and role within Sattar Web Studio.
+            <p className="mt-2 text-base leading-7 text-navy-700">
+              Dedicated engineers shipping production builds across MERN,
+              Shopify, Next.js, and .NET.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
             {specialists.map((member) => (
               <TeamCard key={member.slug} member={member} />
             ))}
@@ -195,38 +200,25 @@ export default function TeamPage() {
       </section>
 
       {/* Closing CTA */}
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-white py-14 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl border border-navy-800 bg-navy-950 px-6 py-12 shadow-[0_30px_70px_-15px_rgba(15,23,42,0.35)] sm:px-12 sm:py-14">
-            <div className="relative flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
-              <div className="max-w-2xl">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-navy-300">
-                  Work With Our Team
-                </p>
-                <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
-                  Ready to pair our engineering pod with your product roadmap?
-                </h2>
-                <p className="mt-3 text-base leading-7 text-navy-200">
-                  Start a direct technical conversation with Abdul Sattar and
-                  the engineering team to scope architecture, timeline, and sprint
-                  execution.
-                </p>
-              </div>
+          <div className="relative overflow-hidden rounded-[32px] border border-navy-800 bg-navy-950 px-6 py-12 text-center shadow-[0_30px_70px_-15px_rgba(15,23,42,0.35)] sm:rounded-[40px] sm:px-12 sm:py-16">
+            <div className="relative mx-auto flex max-w-2xl flex-col items-center">
+              <h2 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
+                Ready to work directly with our engineering team?
+              </h2>
+              <p className="mt-4 text-base leading-7 text-navy-200">
+                Discuss your project scope, architecture, and delivery roadmap
+                with us.
+              </p>
 
-              <div className="flex shrink-0 flex-wrap gap-3.5">
+              <div className="mt-8 flex justify-center">
                 <Link
                   href="/contact"
-                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-brand-600 px-7 py-3 text-sm font-bold text-white shadow-[0_10px_24px_-6px_rgba(5,150,105,0.45)] transition duration-200 hover:-translate-y-0.5 hover:bg-emerald-brand-700"
+                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-brand-600 px-8 py-3 text-sm font-bold text-white shadow-[0_10px_24px_-6px_rgba(5,150,105,0.45)] transition duration-200 hover:-translate-y-0.5 hover:bg-emerald-brand-700"
                 >
                   <span>Start a Project</span>
                   <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-                </Link>
-
-                <Link
-                  href="/services"
-                  className="inline-flex min-h-12 items-center justify-center rounded-xl border border-navy-700 bg-navy-900 px-6 py-3 text-sm font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:border-white/30 hover:bg-navy-800"
-                >
-                  Explore Services
                 </Link>
               </div>
             </div>

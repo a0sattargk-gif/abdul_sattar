@@ -16,9 +16,9 @@ export default async function CapabilitiesSection() {
       aria-labelledby="capabilities-heading"
       className="relative overflow-hidden border-b border-navy-200 bg-white"
     >
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
         {/* Top Editorial Header */}
-        <header className="flex flex-col gap-6 border-b border-navy-200 pb-8 md:flex-row md:items-end md:justify-between">
+        <header className="flex flex-col gap-5 border-b border-navy-200 pb-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <div className="flex items-center gap-3">
               <span
@@ -53,8 +53,8 @@ export default async function CapabilitiesSection() {
           </Link>
         </header>
 
-        {/* Interactive shadcn/ui Capabilities Carousel */}
-        <div className="mt-10">
+        {/* Responsive Capabilities Grid (Desktop) & Carousel (Mobile) */}
+        <div className="mt-7">
           <CapabilityList services={services} />
         </div>
       </div>

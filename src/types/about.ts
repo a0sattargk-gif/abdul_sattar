@@ -19,11 +19,10 @@ export interface StudioPillar {
 
 export interface AboutHeroContent {
   eyebrow: string;
-  statusBadge: string;
   title: string;
   highlightedText: string;
   description: string;
-  secondaryDescription: string;
+  secondaryDescription?: string;
   studioPillars: StudioPillar[];
   primaryAction: AboutAction;
   secondaryAction: AboutAction;
@@ -65,7 +64,7 @@ export interface StrengthItem {
   id: string;
   title: string;
   description: string;
-  clientBenefit: string;
+  clientBenefit?: string;
   icon: StrengthIconName;
   points: string[];
   order: number;

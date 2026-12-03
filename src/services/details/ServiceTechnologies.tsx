@@ -1,3 +1,4 @@
+import { parseServiceTechnologies } from "@/services/parseTechnologies";
 import type { ServiceDocument } from "../../../prismicio-types";
 
 interface ServiceTechnologiesProps {
@@ -7,19 +8,7 @@ interface ServiceTechnologiesProps {
 export default function ServiceTechnologies({
   technologies,
 }: ServiceTechnologiesProps) {
-  // Support both separate rows and newline/comma-separated entries from Prismic
-  const parsedTechnologies = Array.from(
-    new Set(
-      technologies.flatMap((item) =>
-        item.technology
-          ? item.technology
-              .split(/[\r\n,]+/)
-              .map((t) => t.trim())
-              .filter(Boolean)
-          : [],
-      ),
-    ),
-  );
+  const parsedTechnologies = parseServiceTechnologies(technologies);
 
   if (parsedTechnologies.length === 0) {
     return null;
@@ -28,7 +17,7 @@ export default function ServiceTechnologies({
   return (
     <section
       aria-labelledby="service-technologies-heading"
-      className="border-b border-navy-200 bg-white py-16 sm:py-20"
+      className="border-b border-navy-200 bg-white py-14 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
@@ -49,16 +38,15 @@ export default function ServiceTechnologies({
           </p>
         </div>
 
-        <div className="mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-3 sm:gap-3.5">
+        <ul className="mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-2.5 sm:gap-3">
           {parsedTechnologies.map((tech) => (
-            <span
-              key={tech}
-              className="group inline-flex items-center rounded-xl border border-navy-200 bg-navy-50 px-4 py-2.5 text-sm font-semibold text-navy-900 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-navy-950 hover:bg-navy-950 hover:text-white"
-            >
-              {tech}
-            </span>
+            <li key={tech} className="max-w-full">
+              <span className="inline-flex max-w-full items-center break-words rounded-xl border border-navy-200 bg-navy-50 px-4 py-2 font-mono text-xs font-semibold text-navy-900 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-navy-950 hover:bg-navy-950 hover:text-white sm:text-sm">
+                {tech}
+              </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

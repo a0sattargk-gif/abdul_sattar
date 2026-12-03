@@ -43,68 +43,84 @@ export default function CapabilityList({ services }: CapabilityListProps) {
   }, [api]);
 
   return (
-    <Carousel
-      setApi={setApi}
-      opts={{
-        align: "start",
-        loop: false,
-      }}
-      className="w-full"
-    >
-      <CarouselContent className="-ml-5 py-3">
+    <>
+      {/* Desktop & Tablet Responsive Grid */}
+      <div className="hidden md:grid md:grid-cols-2 md:gap-5 lg:grid-cols-3 lg:gap-6">
         {services.map((service, index) => (
-          <CarouselItem
-            key={service.id}
-            className="pl-5 md:basis-1/2 lg:basis-1/3"
-          >
-            <CapabilityItem service={service} index={index} />
-          </CarouselItem>
+          <CapabilityItem key={service.id} service={service} index={index} />
         ))}
-      </CarouselContent>
+      </div>
 
-      {/* Bottom Controls: Pagination Indicators + Prev/Next Buttons */}
-      <div className="mt-8 flex items-center justify-between gap-4 border-t border-navy-200 pt-6">
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-xs font-bold text-navy-700">
-            <span className="text-navy-950">
-              {String(current + 1).padStart(2, "0")}
-            </span>{" "}
-            / {String(Math.max(snapCount, 1)).padStart(2, "0")}
-          </span>
+      {/* Mobile Carousel */}
+      <div className="md:hidden">
+        <Carousel
+          setApi={setApi}
+          opts={{
+            align: "start",
+            loop: false,
+          }}
+          className="w-full"
+        >
+          <CarouselContent className="-ml-3.5 py-1.5">
+            {services.map((service, index) => (
+              <CarouselItem
+                key={service.id}
+                className={
+                  services.length > 1
+                    ? "basis-[88%] pl-3.5 sm:basis-1/2"
+                    : "basis-full pl-3.5"
+                }
+              >
+                <CapabilityItem service={service} index={index} />
+              </CarouselItem>
+            ))}
+          </CarouselContent>
 
+          {/* Bottom Controls: Pagination Indicators + Prev/Next Buttons */}
           {snapCount > 1 && (
-            <div
-              className="flex items-center gap-1.5"
-              role="tablist"
-              aria-label="Service slides"
-            >
-              {Array.from({ length: snapCount }).map((_, idx) => {
-                const isSelected = idx === current;
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    aria-label={`Go to slide ${idx + 1}`}
-                    onClick={() => api?.scrollTo(idx)}
-                    className={`h-2 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand-600 ${
-                      isSelected
-                        ? "w-7 bg-emerald-brand-600"
-                        : "w-2 bg-navy-300 hover:bg-navy-400"
-                    }`}
-                  />
-                );
-              })}
+            <div className="mt-4 flex items-center justify-between gap-4 border-t border-navy-200 pt-4">
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-xs font-bold text-navy-700">
+                  <span className="text-navy-950">
+                    {String(current + 1).padStart(2, "0")}
+                  </span>{" "}
+                  / {String(Math.max(snapCount, 1)).padStart(2, "0")}
+                </span>
+
+                <div
+                  className="flex items-center gap-1.5"
+                  role="tablist"
+                  aria-label="Service slides"
+                >
+                  {Array.from({ length: snapCount }).map((_, idx) => {
+                    const isSelected = idx === current;
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        role="tab"
+                        aria-selected={isSelected}
+                        aria-label={`Go to slide ${idx + 1}`}
+                        onClick={() => api?.scrollTo(idx)}
+                        className={`h-2 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-950 ${
+                          isSelected
+                            ? "w-7 bg-navy-950"
+                            : "w-2 bg-navy-300 hover:bg-navy-400"
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2.5">
+                <CarouselPrevious className="static translate-x-0 translate-y-0" />
+                <CarouselNext className="static translate-x-0 translate-y-0" />
+              </div>
             </div>
           )}
-        </div>
-
-        <div className="flex items-center gap-2.5">
-          <CarouselPrevious className="static translate-x-0 translate-y-0" />
-          <CarouselNext className="static translate-x-0 translate-y-0" />
-        </div>
+        </Carousel>
       </div>
-    </Carousel>
+    </>
   );
 }

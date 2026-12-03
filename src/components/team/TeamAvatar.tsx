@@ -23,12 +23,12 @@ export default function TeamAvatar({
           alt={`${member.name}, ${member.role} at Sattar Web Studio`}
           fill
           priority={priority}
-          sizes={size === "detail" ? "(max-width: 1024px) 100vw, 420px" : "(max-width: 768px) 100vw, 420px"}
-          className="object-cover object-[50%_20%] transition-transform duration-700 ease-out group-hover:scale-105"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent"
+          sizes={
+            size === "detail"
+              ? "(max-width: 768px) 220px, 260px"
+              : "(max-width: 768px) 144px, 160px"
+          }
+          className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
         />
       </div>
     );
