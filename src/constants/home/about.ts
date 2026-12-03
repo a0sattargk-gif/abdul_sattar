@@ -6,7 +6,7 @@ export const HOME_ABOUT_CONTENT: HomeAboutContent = {
   title: "Engineering dependable software with",
   highlightedText: "architectural precision.",
   brief:
-    "We are Sattar Web Studio, a full-cycle software engineering agency. Led by founder Abdul Sattar, our team partners with founders, scaling businesses, and product leaders to design, architect, and ship high-performance digital products engineered for long-term scale.",
+    "We are Sattar Web Studio — a full-cycle software engineering and digital product agency. Our multidisciplinary team partners with founders, scaling businesses, and enterprise leaders to design, architect, and ship high-performance web, mobile, and commerce platforms.",
   stats: [
     {
       value: "15+",

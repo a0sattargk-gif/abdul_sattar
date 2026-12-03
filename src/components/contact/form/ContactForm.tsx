@@ -126,7 +126,7 @@ export default function ContactForm() {
     <form
       noValidate
       onSubmit={handleSubmit}
-      className="rounded-3xl border border-white/10 bg-[#0b1120]/80 p-5 shadow-2xl backdrop-blur-xl sm:p-7 lg:p-8"
+      className="rounded-3xl border border-navy-200 bg-white p-5 shadow-[0_20px_50px_-14px_rgba(15,23,42,0.1)] sm:p-7 lg:p-8"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <FormField id="contact-name" label="Name" error={errors.name} required>
@@ -200,7 +200,7 @@ export default function ContactForm() {
             }
             className={getInputClasses(Boolean(errors.projectType))}
           >
-            <option value="" className="bg-[#0b1120] text-slate-300">
+            <option value="" className="bg-white text-navy-600">
               Select project type
             </option>
 
@@ -208,7 +208,7 @@ export default function ContactForm() {
               <option
                 key={option.value}
                 value={option.value}
-                className="bg-[#0b1120] text-white"
+                className="bg-white text-navy-950"
               >
                 {option.label}
               </option>
@@ -225,7 +225,7 @@ export default function ContactForm() {
               onChange={handleChange}
               className={getInputClasses(false)}
             >
-              <option value="" className="bg-[#0b1120] text-slate-300">
+              <option value="" className="bg-white text-navy-600">
                 Select an approximate budget
               </option>
 
@@ -233,7 +233,7 @@ export default function ContactForm() {
                 <option
                   key={option.value}
                   value={option.value}
-                  className="bg-[#0b1120] text-white"
+                  className="bg-white text-navy-950"
                 >
                   {option.label}
                 </option>
@@ -272,12 +272,12 @@ export default function ContactForm() {
             <div className="mt-2 flex items-center justify-between gap-4">
               <p
                 id="contact-message-help"
-                className="text-xs font-medium text-slate-300"
+                className="text-xs font-medium text-navy-600"
               >
                 Minimum 20 characters
               </p>
 
-              <p className="text-xs font-medium text-slate-300">
+              <p className="text-xs font-medium text-navy-600">
                 {formData.message.length}/3000
               </p>
             </div>
@@ -306,7 +306,7 @@ export default function ContactForm() {
       {errors.form && (
         <p
           role="alert"
-          className="mt-5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm font-semibold text-rose-400"
+          className="mt-5 rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm font-semibold text-rose-700"
         >
           {errors.form}
         </p>
@@ -319,10 +319,10 @@ export default function ContactForm() {
           className={[
             "mt-5 rounded-xl border p-4 text-sm font-semibold",
             submissionState === "success"
-              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+              ? "border-emerald-brand-600 bg-navy-950 text-white"
               : submissionState === "error"
-                ? "border-rose-500/30 bg-rose-500/10 text-rose-300"
-                : "border-cyan-500/30 bg-cyan-500/10 text-cyan-300",
+                ? "border-rose-300 bg-rose-50 text-rose-800"
+                : "border-navy-300 bg-navy-50 text-navy-900",
           ].join(" ")}
         >
           {statusMessage}
@@ -332,7 +332,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 px-6 py-3 font-bold text-slate-950 shadow-lg shadow-emerald-500/20 transition duration-300 hover:shadow-emerald-500/40 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-brand-600 px-6 py-3 font-bold text-white shadow-[0_12px_24px_-6px_rgba(5,150,105,0.4)] transition duration-300 hover:bg-emerald-brand-700 hover:shadow-[0_14px_28px_-6px_rgba(5,150,105,0.5)] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isSubmitting ? (
           <>
@@ -347,7 +347,7 @@ export default function ContactForm() {
         )}
       </button>
 
-      <p className="mt-4 text-center text-xs leading-5 text-slate-300">
+      <p className="mt-4 text-center text-xs leading-5 text-navy-600">
         Your information will only be used to respond to your enquiry.
       </p>
     </form>
@@ -375,20 +375,20 @@ function FormField({
     <div>
       <label
         htmlFor={id}
-        className="flex items-center justify-between gap-3 text-sm font-semibold text-slate-100"
+        className="flex items-center justify-between gap-3 text-sm font-semibold text-navy-950"
       >
         <span>
           {label}
 
           {required && (
-            <span aria-hidden="true" className="ml-1 text-emerald-400">
+            <span aria-hidden="true" className="ml-1 text-emerald-brand-600">
               *
             </span>
           )}
         </span>
 
         {optional && (
-          <span className="text-xs font-medium text-slate-300">
+          <span className="text-xs font-medium text-navy-600">
             Optional
           </span>
         )}
@@ -400,7 +400,7 @@ function FormField({
         <p
           id={`${id}-error`}
           role="alert"
-          className="mt-2 text-sm font-semibold text-rose-400"
+          className="mt-2 text-sm font-semibold text-rose-700"
         >
           {error}
         </p>
@@ -411,10 +411,10 @@ function FormField({
 
 function getInputClasses(hasError: boolean): string {
   return [
-    "min-h-12 w-full rounded-xl border bg-white/[0.04] px-4 py-3 text-base text-white outline-none transition placeholder:text-slate-400",
-    "hover:border-white/20 hover:bg-white/[0.06]",
-    "focus:border-emerald-500 focus:bg-white/[0.07] focus:ring-2 focus:ring-emerald-500/20",
-    hasError ? "border-rose-500/80 bg-rose-500/10" : "border-white/10",
+    "min-h-12 w-full rounded-xl border bg-navy-50/70 px-4 py-3 text-base text-navy-950 outline-none transition placeholder:text-navy-500",
+    "hover:border-navy-300 hover:bg-white",
+    "focus:border-emerald-brand-600 focus:bg-white focus:ring-2 focus:ring-emerald-brand-600/20",
+    hasError ? "border-rose-500 bg-rose-50" : "border-navy-200",
   ].join(" ");
 }
 

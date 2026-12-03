@@ -11,6 +11,12 @@ export interface AboutHeroStat {
   sublabel?: string;
 }
 
+export interface StudioPillar {
+  code: string;
+  title: string;
+  detail: string;
+}
+
 export interface AboutHeroContent {
   eyebrow: string;
   statusBadge: string;
@@ -18,10 +24,7 @@ export interface AboutHeroContent {
   highlightedText: string;
   description: string;
   secondaryDescription: string;
-  image: {
-    src: string;
-    alt: string;
-  };
+  studioPillars: StudioPillar[];
   primaryAction: AboutAction;
   secondaryAction: AboutAction;
   stats: AboutHeroStat[];
@@ -73,6 +76,16 @@ export interface CoreStrengthsContent {
   title: string;
   description: string;
   items: StrengthItem[];
+}
+
+export interface EngagementModel {
+  id: string;
+  badge: string;
+  title: string;
+  description: string;
+  bestFor: string;
+  highlights: string[];
+  featured?: boolean;
 }
 
 export interface AboutCTAContent {

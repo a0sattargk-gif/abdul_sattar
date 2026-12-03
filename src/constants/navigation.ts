@@ -15,6 +15,12 @@ export const MAIN_NAVIGATION: NavigationItem[] = [
   },
   {
     type: "link",
+    id: "team",
+    label: "Team",
+    href: "/team",
+  },
+  {
+    type: "link",
     id: "services",
     label: "Services",
     href: "/services",

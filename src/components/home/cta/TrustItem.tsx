@@ -5,11 +5,11 @@ interface TrustItemProps {
 export default function TrustItem({ text }: TrustItemProps) {
   return (
     <li className="flex items-center gap-3">
-      <span className="grid size-6 place-items-center rounded-full bg-emerald-brand-500 text-xs font-bold text-navy-950">
+      <span className="grid size-6 place-items-center rounded-full bg-emerald-brand-600 text-xs font-bold text-white">
         ✓
       </span>
 
-      <span className="text-slate-200">{text}</span>
+      <span className="text-navy-200">{text}</span>
     </li>
   );
 }

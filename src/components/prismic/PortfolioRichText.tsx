@@ -9,17 +9,29 @@ interface PortfolioRichTextProps {
 export default function PortfolioRichText({
   field,
   className = "",
+  dark = false,
 }: PortfolioRichTextProps) {
-  const textClasses = [
-    "text-slate-200",
-    "[&_h1]:text-white",
-    "[&_h2]:text-white",
-    "[&_h3]:text-white",
-    "[&_h4]:text-white",
-    "[&_strong]:text-white",
-    "[&_a]:text-emerald-400 [&_a]:hover:text-emerald-300",
-    "[&_blockquote]:text-slate-200",
-  ];
+  const textClasses = dark
+    ? [
+        "text-navy-200",
+        "[&_h1]:text-white",
+        "[&_h2]:text-white",
+        "[&_h3]:text-white",
+        "[&_h4]:text-white",
+        "[&_strong]:text-white",
+        "[&_a]:text-emerald-brand-500 [&_a]:hover:text-white",
+        "[&_blockquote]:text-navy-200 [&_blockquote]:border-emerald-brand-600",
+      ]
+    : [
+        "text-navy-800",
+        "[&_h1]:text-navy-950",
+        "[&_h2]:text-navy-950",
+        "[&_h3]:text-navy-950",
+        "[&_h4]:text-navy-950",
+        "[&_strong]:text-navy-950",
+        "[&_a]:text-emerald-brand-700 [&_a]:hover:text-emerald-brand-800",
+        "[&_blockquote]:text-navy-800 [&_blockquote]:border-emerald-brand-600",
+      ];
 
   return (
     <div
@@ -33,14 +45,13 @@ export default function PortfolioRichText({
         "[&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6",
         "[&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-4",
         "[&_blockquote]:border-l-4",
-        "[&_blockquote]:border-emerald-400",
         "[&_blockquote]:pl-5",
         "[&_pre]:overflow-x-auto",
         "[&_pre]:rounded-xl",
-        "[&_pre]:bg-black/80",
+        "[&_pre]:bg-navy-950",
         "[&_pre]:p-5",
         "[&_pre]:text-sm",
-        "[&_pre]:text-slate-100",
+        "[&_pre]:text-navy-100",
         "[&_img]:rounded-2xl",
         ...textClasses,
         className,

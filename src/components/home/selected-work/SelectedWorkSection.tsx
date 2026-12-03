@@ -1,7 +1,7 @@
 import { getFeaturedProjects } from "@/services/projects/getFeaturedProjects";
 
- import SelectedWorkHeader from "./SelectedWorkHeader";
 import ProjectCard from "./ProjectShowcase";
+import SelectedWorkHeader from "./SelectedWorkHeader";
 
 export default async function SelectedWorkSection() {
   const projects = await getFeaturedProjects();
@@ -13,12 +13,12 @@ export default async function SelectedWorkSection() {
   return (
     <section
       aria-labelledby="selected-work-heading"
-      className="relative border-b border-white/[0.08] bg-transparent"
+      className="relative border-b border-navy-200 bg-navy-50/70"
     >
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <SelectedWorkHeader />
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 space-y-8 lg:space-y-10">
           {projects.map((project, index) => (
             <ProjectCard
               key={project.id}

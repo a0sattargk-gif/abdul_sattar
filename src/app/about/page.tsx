@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import AboutCTA from "@/components/about/cta/AboutCTA";
+import StudioEngagement from "@/components/about/engagement/StudioEngagement";
 import AboutHero from "@/components/about/hero/AboutHero";
 import CareerJourney from "@/components/about/journey/CareerJourney";
 import CoreStrengths from "@/components/about/strengths/CoreStrengths";
@@ -8,7 +9,7 @@ import CoreStrengths from "@/components/about/strengths/CoreStrengths";
 export const metadata: Metadata = {
   title: "About Sattar Web Studio | Software Engineering & Digital Product Agency",
   description:
-    "Learn about Sattar Web Studio, an agile software engineering and digital product agency founded by Abdul Sattar. Delivering high-performance web, mobile, and cloud platforms.",
+    "Discover how Sattar Web Studio partners with ambitious founders and enterprises to architect scalable Next.js, SaaS, Shopify, WordPress, and cloud systems.",
 
   alternates: {
     canonical: "/about",
@@ -17,15 +18,15 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About Sattar Web Studio | Digital Product & Engineering Agency",
     description:
-      "Full-cycle software engineering, scalable cloud architecture, and modern product design by Sattar Web Studio.",
+      "Senior-led software engineering, full-cycle product delivery, Shopify & WordPress solutions, and cloud infrastructure by Sattar Web Studio.",
     type: "website",
     url: "/about",
     images: [
       {
-        url: "/images/abdul-sattar.webp",
-        width: 720,
-        height: 900,
-        alt: "Abdul Sattar, Founder & Principal Solutions Architect at Sattar Web Studio",
+        url: "/images/logo.png",
+        width: 512,
+        height: 512,
+        alt: "Sattar Web Studio Digital Product & Software Engineering Agency",
       },
     ],
   },
@@ -40,17 +41,9 @@ const aboutJsonLd = {
       name: "Sattar Web Studio",
       alternateName: "Sattar Web Studio Agency",
       description:
-        "Full-cycle software engineering, scalable cloud architecture, custom web applications, and system design.",
+        "Senior-led software engineering agency building scalable SaaS platforms, custom Next.js web apps, Shopify storefronts, WordPress sites, and cloud infrastructure.",
       url: "https://sattarwebstudio.com",
-      founder: {
-        "@type": "Person",
-        "@id": "https://sattarwebstudio.com/#person",
-        name: "Abdul Sattar",
-        jobTitle: "Founder & Principal Solutions Architect",
-        description:
-          "Full-stack software engineer and founder of Sattar Web Studio specializing in high-performance web applications, distributed backend systems, and cloud architecture.",
-        image: "https://sattarwebstudio.com/images/abdul-sattar.webp",
-      },
+      logo: "https://sattarwebstudio.com/images/logo.png",
       knowsAbout: [
         "Software Architecture",
         "Full-Stack Web Development",
@@ -60,6 +53,8 @@ const aboutJsonLd = {
         "Node.js",
         "NestJS",
         "TypeScript",
+        "Shopify",
+        "WordPress",
         "PostgreSQL",
         "Cloud Infrastructure",
       ],
@@ -77,6 +72,7 @@ export default function AboutPage() {
       <AboutHero />
       <CareerJourney />
       <CoreStrengths />
+      <StudioEngagement />
       <AboutCTA />
     </>
   );

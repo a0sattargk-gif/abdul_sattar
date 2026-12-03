@@ -25,23 +25,23 @@ export default function ProjectsGrid({
   return (
     <section
       aria-labelledby="projects-grid-heading"
-      className="relative py-16 sm:py-20 lg:py-24"
+      className="relative bg-navy-50/70 py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold uppercase tracking-[0.16em] text-emerald-400">
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-emerald-brand-700">
             Selected Work
           </p>
 
           <h2
             id="projects-grid-heading"
-            className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+            className="mt-3 text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl"
           >
-            Explore my project case studies
+            Explore our agency project case studies
           </h2>
 
-          <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-slate-200">
-            Review the challenges, solutions, processes, and results behind each
+          <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-navy-700">
+            Review the challenges, solutions, processes, and measurable results behind each
             product.
           </p>
         </div>
@@ -60,8 +60,8 @@ export default function ProjectsGrid({
             />
           </>
         ) : (
-          <div className="mt-10 rounded-2xl border border-white/10 bg-[#0b1120]/80 p-8 text-center backdrop-blur-xl">
-            <p className="text-slate-200">
+          <div className="mt-10 rounded-2xl border border-navy-200 bg-white p-8 text-center shadow-sm">
+            <p className="text-navy-700">
               Project case studies are being prepared.
             </p>
           </div>

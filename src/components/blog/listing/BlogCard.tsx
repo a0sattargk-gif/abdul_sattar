@@ -25,11 +25,11 @@ export default function BlogCard({
     : null;
 
   return (
-    <Card3D className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0b1120]/80 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:border-emerald-500/40 hover:shadow-[0_0_35px_rgba(16,185,129,0.15)]">
+    <Card3D className="group flex h-full flex-col overflow-hidden rounded-3xl border border-navy-200 bg-white shadow-[0_14px_35px_-12px_rgba(15,23,42,0.08)] transition-all duration-300 hover:border-emerald-brand-500/50 hover:shadow-[0_24px_55px_-14px_rgba(15,23,42,0.16)]">
       <Link
         href={`/blog/${post.uid}`}
         aria-label={`Read ${title}`}
-        className="relative block aspect-[16/10] overflow-hidden bg-[#030712]"
+        className="relative block aspect-[16/10] overflow-hidden bg-navy-100"
       >
         {post.data.thumbnail?.url ? (
           <PrismicNextImage
@@ -41,8 +41,8 @@ export default function BlogCard({
             fallbackAlt=""
           />
         ) : (
-          <div className="grid size-full place-items-center bg-[#0b1120]">
-            <span className="text-sm font-semibold text-slate-300">
+          <div className="grid size-full place-items-center bg-navy-100">
+            <span className="text-sm font-semibold text-navy-600">
               Article Preview
             </span>
           </div>
@@ -50,12 +50,12 @@ export default function BlogCard({
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b1120] via-transparent to-transparent opacity-80"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/35 via-transparent to-transparent"
         />
 
         {post.data.category && (
           <div className="absolute bottom-4 left-4 z-10">
-            <span className="inline-flex items-center rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-emerald-400 backdrop-blur-md">
+            <span className="inline-flex items-center rounded-md border border-emerald-brand-200 bg-white/95 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-emerald-brand-700 shadow-sm backdrop-blur-md">
               {post.data.category}
             </span>
           </div>
@@ -63,25 +63,25 @@ export default function BlogCard({
       </Link>
 
       <div className="flex flex-1 flex-col p-6">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-navy-600 font-medium">
           {formattedDate && <span>{formattedDate}</span>}
           {formattedDate && post.data.reading_time && (
             <span aria-hidden="true">•</span>
           )}
           {post.data.reading_time && (
             <span className="inline-flex items-center gap-1">
-              <Clock className="size-3 text-emerald-400" />
+              <Clock className="size-3 text-emerald-brand-600" />
               {post.data.reading_time}
             </span>
           )}
         </div>
 
-        <h3 className="mt-3 text-xl font-bold tracking-tight text-white transition-colors group-hover:text-emerald-400">
+        <h3 className="mt-3 text-xl font-bold tracking-tight text-navy-950 transition-colors group-hover:text-emerald-brand-700">
           <Link href={`/blog/${post.uid}`}>{title}</Link>
         </h3>
 
         {post.data.listing_excerpt && (
-          <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-slate-200">
+          <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-navy-700">
             {post.data.listing_excerpt}
           </p>
         )}
@@ -89,7 +89,7 @@ export default function BlogCard({
         <div className="mt-auto pt-6">
           <Link
             href={`/blog/${post.uid}`}
-            className="group/btn inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 transition-colors hover:text-emerald-300"
+            className="group/btn inline-flex items-center gap-1.5 text-sm font-bold text-emerald-brand-700 transition-colors hover:text-emerald-brand-800"
           >
             <span>Read Article</span>
             <ArrowRight className="size-4 transition-transform duration-200 group-hover/btn:translate-x-1" />

@@ -13,15 +13,15 @@ export default function FooterContact() {
       <dl className="mt-5 grid gap-4">
         {FOOTER_CONTACT_ITEMS.map((contactItem) => (
           <div key={contactItem.id}>
-            <dt className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+            <dt className="text-xs font-semibold uppercase tracking-wider text-navy-300">
               {contactItem.label}
             </dt>
 
-            <dd className="mt-1 text-sm leading-6 text-slate-200">
+            <dd className="mt-1 text-sm leading-6 text-white">
               {contactItem.href ? (
                 <a
                   href={contactItem.href}
-                  className="rounded-md transition-colors duration-200 hover:text-emerald-brand-400"
+                  className="rounded-md transition-colors duration-200 hover:text-emerald-brand-500"
                 >
                   {contactItem.value}
                 </a>

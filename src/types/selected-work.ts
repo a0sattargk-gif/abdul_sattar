@@ -8,4 +8,8 @@ export interface FeaturedProject {
   thumbnail: ImageField;
   industry: string | null;
   role: string | null;
+  status: string | null;
+  clientType: string | null;
+  duration: string | null;
+  liveUrl: string | null;
 }

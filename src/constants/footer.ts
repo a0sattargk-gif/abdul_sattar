@@ -22,6 +22,11 @@ export const FOOTER_LINK_GROUPS: FooterLinkGroup[] = [
         href: "/about",
       },
       {
+        id: "team",
+        label: "Team",
+        href: "/team",
+      },
+      {
         id: "services",
         label: "Services",
         href: "/services",

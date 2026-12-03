@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s | Sattar Web Studio",
   },
   description:
-    "Full-stack development, backend systems, system design, and modern web application architecture.",
+    "Sattar Web Studio — full-cycle software engineering and digital product agency delivering scalable web platforms, Shopify & WordPress solutions, mobile apps, and cloud systems.",
 };
 
 interface RootLayoutProps {
@@ -25,11 +25,11 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: Readonly<RootLayoutProps>) {
   return (
-    <html lang="en" className="dark">
-      <body className="relative min-h-screen overflow-x-hidden bg-[#030712] text-foreground antialiased selection:bg-emerald-400 selection:text-navy-950">
+    <html lang="en">
+      <body className="relative min-h-screen overflow-x-hidden bg-white text-navy-900 antialiased selection:bg-emerald-brand-200 selection:text-navy-950">
         <a
           href="#main-content"
-          className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-lg bg-emerald-500 px-4 py-3 font-bold text-navy-950 transition-transform focus:translate-y-0 shadow-lg"
+          className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-lg bg-navy-950 px-4 py-3 font-bold text-white transition-transform focus:translate-y-0 shadow-lg"
         >
           Skip to main content
         </a>

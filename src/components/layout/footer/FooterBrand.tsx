@@ -9,9 +9,9 @@ export default function FooterBrand() {
       <Link
         href="/"
         aria-label="Sattar Web Studio home"
-        className="group inline-flex items-center gap-3.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand-500"
+        className="group inline-flex items-center gap-3.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand-600"
       >
-        <div className="flex h-14 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 shadow-lg backdrop-blur-md transition-all duration-300 group-hover:border-emerald-500/40 group-hover:bg-emerald-500/5 group-hover:shadow-[0_0_20px_rgba(16,185,129,0.15)]">
+        <div className="flex h-14 items-center justify-center rounded-xl border border-navy-800 bg-navy-900 px-3.5 py-2 shadow-lg transition-all duration-200 group-hover:border-emerald-brand-600">
           <Image
             src="/images/logo.png"
             alt="Sattar Web Studio Logo"
@@ -25,20 +25,20 @@ export default function FooterBrand() {
           <span className="text-xl font-extrabold tracking-tight text-white">
             Sattar Web Studio
           </span>
-          <span className="text-xs font-semibold text-emerald-brand-400">
-            Development & Engineering
+          <span className="text-xs font-semibold text-navy-300">
+            Software Engineering Agency
           </span>
         </div>
       </Link>
 
-      <p className="mt-5 text-sm leading-7 text-slate-200">
-        Building accessible, scalable, and high-performance web applications
-        using modern frontend, backend, Shopify, and AI technologies.
+      <p className="mt-5 text-sm leading-7 text-navy-200">
+        Engineering scalable web platforms, Shopify &amp; WordPress experiences,
+        backend APIs, and resilient cloud products for ambitious brands.
       </p>
 
       <Link
         href={FOOTER_PRIMARY_CTA.href}
-        className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 px-5 py-2.5 text-sm font-bold text-navy-950 shadow-[0_0_20px_rgba(16,185,129,0.25)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_25px_rgba(16,185,129,0.45)]"
+        className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-emerald-brand-600 px-5 py-2.5 text-sm font-bold text-white shadow-[0_10px_24px_-6px_rgba(5,150,105,0.45)] transition duration-200 hover:-translate-y-0.5 hover:bg-emerald-brand-700"
       >
         {FOOTER_PRIMARY_CTA.label}
       </Link>

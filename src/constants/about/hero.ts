@@ -2,52 +2,70 @@ import type { AboutHeroContent } from "@/types/about";
 
 export const ABOUT_HERO_CONTENT: AboutHeroContent = {
   eyebrow: "About Sattar Web Studio",
-  statusBadge: "Accepting new client engagements & partnerships",
+  statusBadge: "Q2–Q3 Partner Capacity Open",
 
-  title: "Engineering digital platforms with",
-  highlightedText: "craft, scale, and accountability.",
+  title: "An engineering-first agency built for",
+  highlightedText: "clarity, speed, and longevity.",
 
   description:
-    "Sattar Web Studio is an independent software engineering and digital product agency. Led by founder and principal architect Abdul Sattar, our team partners with founders, scaling startups, and enterprise teams to design and build mission-critical web platforms, robust cloud APIs, and high-performance applications.",
+    "Sattar Web Studio is an independent digital product and software engineering agency. We help founders, e-commerce brands, and growing companies turn complex technical roadmaps into fast, maintainable web applications and commerce platforms.",
 
   secondaryDescription:
-    "Our studio methodology combines modular clean architecture, strict type safety, contract-driven APIs, and scalable infrastructure so your products ship faster with zero technical debt.",
+    "Unlike bloated traditional agencies, every engagement at Sattar Web Studio is led directly by senior engineers—combining clean architecture, transparent weekly sprints, and zero vendor lock-in.",
 
-  image: {
-    src: "/images/abdul-sattar.webp",
-    alt: "Abdul Sattar, Founder & Principal Solutions Architect at Sattar Web Studio",
-  },
+  studioPillars: [
+    {
+      code: "01",
+      title: "Architecture & Product Discovery",
+      detail: "System blueprints, data modeling & technical scoping before a single line is billed.",
+    },
+    {
+      code: "02",
+      title: "Custom Web, SaaS & Mobile Systems",
+      detail: "React, Next.js, TypeScript, Node.js & PostgreSQL engineered for long-term scale.",
+    },
+    {
+      code: "03",
+      title: "Shopify & WordPress Platforms",
+      detail: "High-converting storefronts, headless builds & custom theme engineering.",
+    },
+    {
+      code: "04",
+      title: "Cloud Ops & Complete IP Handover",
+      detail: "Automated CI/CD, observability, and 100% client-owned codebases.",
+    },
+  ],
 
   primaryAction: {
-    label: "Discuss a Project",
+    label: "Start a Conversation",
     href: "/contact",
-    ariaLabel: "Contact Sattar Web Studio to discuss a software engineering project",
+    ariaLabel: "Contact Sattar Web Studio to start a software engineering conversation",
   },
 
   secondaryAction: {
-    label: "View Selected Work",
+    label: "Explore Case Studies",
     href: "/projects",
-    ariaLabel: "Explore projects built by Sattar Web Studio",
+    ariaLabel: "Explore software engineering case studies by Sattar Web Studio",
   },
 
   stats: [
     {
-      id: "experience",
+      id: "deployments",
       value: "15+",
-      label: "Production Deployments",
-      sublabel: "Global Clients",
+      label: "Systems Shipped",
+      sublabel: "SaaS, Web & Commerce",
     },
     {
-      id: "scope",
-      value: "Full-Cycle",
-      label: "Engineering Scope",
-      sublabel: "Architecture to Cloud",
+      id: "velocity",
+      value: "Weekly",
+      label: "Sprint Releases",
+      sublabel: "Staging & Live Demos",
     },
     {
-      id: "standards",
+      id: "ownership",
       value: "100%",
-      label: "Code & IP Ownership",
-      sublabel: "Strict Architecture & CI/CD",
+      label: "IP Ownership",
+      sublabel: "Clean Git & Docs",
     },
   ],
 };

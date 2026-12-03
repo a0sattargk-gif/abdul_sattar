@@ -15,7 +15,7 @@ export default function NavbarBrand({ onClick }: NavbarBrandProps) {
     >
       <div
         aria-hidden="true"
-        className="flex h-11 items-center justify-center rounded-xl bg-gradient-to-br from-navy-900 to-navy-950 px-3 py-1.5 shadow-md ring-1 ring-white/10 transition-transform duration-200 group-hover:scale-105 group-hover:ring-emerald-500/30"
+        className="flex h-11 items-center justify-center rounded-xl bg-navy-950 px-3 py-1.5 shadow-sm ring-1 ring-navy-900/10 transition-transform duration-200 group-hover:scale-105 group-hover:ring-emerald-brand-600"
       >
         <Image
           src="/images/logo-mark.png"
@@ -28,8 +28,8 @@ export default function NavbarBrand({ onClick }: NavbarBrandProps) {
       </div>
 
       <span className="flex flex-col">
-        <span className="text-base font-extrabold leading-tight tracking-tight text-white sm:text-lg">
-          Sattar <span className="text-emerald-brand-400">Web Studio</span>
+        <span className="text-base font-extrabold leading-tight tracking-tight text-navy-950 sm:text-lg">
+          Sattar <span className="text-emerald-brand-700">Web Studio</span>
         </span>
       </span>
     </Link>

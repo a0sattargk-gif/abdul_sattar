@@ -31,7 +31,7 @@ export default function MobileNavbar({
   return (
     <div
       id="mobile-navigation"
-      className="border-t border-white/[0.08] bg-[#030712]/95 backdrop-blur-2xl lg:hidden"
+      className="border-t border-navy-200 bg-white/95 backdrop-blur-xl lg:hidden"
     >
       <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6">
         <ul className="grid gap-1" role="list">
@@ -60,19 +60,19 @@ export default function MobileNavbar({
           })}
         </ul>
 
-        <div className="mt-5 border-t border-white/10 pt-5">
+        <div className="mt-5 border-t border-navy-200 pt-5">
           <Link
             href={CONTACT_NAVIGATION_ITEM.href}
             onClick={onClose}
             aria-current={isContactActive ? "page" : undefined}
-            className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-emerald-brand-500 px-5 py-3 font-bold text-navy-950 shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-colors duration-200 hover:bg-emerald-brand-400"
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-emerald-brand-600 px-5 py-3 font-bold text-white shadow-sm transition-colors duration-200 hover:bg-emerald-brand-700"
           >
             {CONTACT_NAVIGATION_ITEM.label}
           </Link>
         </div>
 
-        <p className="mt-5 text-center text-sm text-slate-300">
-          Full-stack development, system design and AI solutions.
+        <p className="mt-5 text-center text-sm text-navy-600">
+          Full-cycle digital product &amp; software engineering agency.
         </p>
       </div>
     </div>
@@ -106,8 +106,8 @@ function MobileDropdown({ item, pathname, onNavigate }: MobileDropdownProps) {
         className={[
           "flex min-h-12 w-full items-center justify-between rounded-lg px-4 py-3 text-left text-base font-semibold transition-colors duration-200",
           isActive
-            ? "bg-emerald-brand-500/15 text-emerald-brand-400"
-            : "text-slate-300 hover:bg-white/[0.06] hover:text-white",
+            ? "bg-navy-100 text-navy-950 font-bold"
+            : "text-navy-800 hover:bg-navy-50 hover:text-navy-950",
         ].join(" ")}
       >
         <span>{item.label}</span>
@@ -116,12 +116,12 @@ function MobileDropdown({ item, pathname, onNavigate }: MobileDropdownProps) {
       </button>
 
       {isExpanded && (
-        <div id={menuId} className="mt-1 rounded-xl border border-white/10 bg-[#0b1120] p-2">
+        <div id={menuId} className="mt-1 rounded-xl border border-navy-200 bg-navy-50 p-2">
           {item.href && (
             <Link
               href={item.href}
               onClick={onNavigate}
-              className="mb-1 flex min-h-11 items-center justify-between rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-bold text-navy-950 transition-colors hover:bg-emerald-400"
+              className="mb-1 flex min-h-11 items-center justify-between rounded-lg bg-emerald-brand-600 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-emerald-brand-700"
             >
               <span>View all {item.label}</span>
 
@@ -140,7 +140,7 @@ function MobileDropdown({ item, pathname, onNavigate }: MobileDropdownProps) {
                 />
 
                 {dropdownItem.description && (
-                  <p className="-mt-2 px-4 pb-3 text-xs leading-5 text-slate-300">
+                  <p className="-mt-2 px-4 pb-3 text-xs leading-5 text-navy-600">
                     {dropdownItem.description}
                   </p>
                 )}

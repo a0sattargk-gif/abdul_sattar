@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { createClient } from "@/prismicio";
+import { TEAM_MEMBERS } from "@/constants/team";
 
 export const revalidate = 86400; // Cache and revalidate once daily (24 hours)
 
@@ -18,6 +19,7 @@ interface StaticRouteConfig {
 const STATIC_ROUTES: StaticRouteConfig[] = [
   { path: "", changeFrequency: "weekly", priority: 1.0 },
   { path: "/about", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/team", changeFrequency: "monthly", priority: 0.8 },
   { path: "/services", changeFrequency: "weekly", priority: 0.9 },
   { path: "/projects", changeFrequency: "weekly", priority: 0.9 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
@@ -35,6 +37,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: currentDate,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
+  }));
+
+  const teamEntries: MetadataRoute.Sitemap = TEAM_MEMBERS.map((member) => ({
+    url: `${BASE_URL}/team/${member.slug}`,
+    lastModified: currentDate,
+    changeFrequency: "monthly",
+    priority: 0.7,
   }));
 
   // 2. Dynamic Pages from Prismic CMS (services, projects, blog posts)
@@ -82,6 +91,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     return [
       ...staticEntries,
+      ...teamEntries,
       ...serviceEntries,
       ...projectEntries,
       ...blogEntries,
@@ -89,7 +99,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   } catch (error) {
     console.error("Error generating dynamic sitemap entries from Prismic:", error);
     // Graceful fallback to static entries if Prismic API is unreachable
-    return staticEntries;
+    return [...staticEntries, ...teamEntries];
   }
 }
 

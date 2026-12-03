@@ -8,4 +8,6 @@ export interface FeaturedService {
   image: ImageField;
   timeline: string | null;
   deliveryModel: string | null;
+  startingPrice: string | null;
+  technologies: string[];
 }

@@ -15,50 +15,44 @@ export default function ServiceHero({ service }: ServiceHeroProps) {
   return (
     <section
       aria-labelledby="service-heading"
-      className="relative overflow-hidden border-b border-white/[0.08] bg-[#030712]/60 py-14 backdrop-blur-md sm:py-20 lg:py-24"
+      className="relative overflow-hidden border-b border-navy-200 bg-white py-14 sm:py-20 lg:py-24"
     >
-      {/* Background glow & subtle grid */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-28 -top-28 size-96 rounded-full bg-emerald-500/10 blur-3xl" />
-        <div className="absolute right-0 bottom-0 size-96 rounded-full bg-cyan-500/10 blur-3xl" />
-      </div>
-
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:48px_48px]"
+        className="pointer-events-none absolute inset-0 cyber-grid opacity-60"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumbs"
-          className="mb-8 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-slate-300"
+          className="mb-8 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-navy-600"
         >
           <div className="flex items-center gap-2">
             <Link
               href="/"
-              className="transition hover:text-emerald-brand-300"
+              className="transition hover:text-navy-950"
             >
               Home
             </Link>
-            <span aria-hidden="true" className="text-slate-400">
+            <span aria-hidden="true" className="text-navy-400">
               /
             </span>
             <Link
               href="/services"
-              className="transition hover:text-emerald-brand-300"
+              className="transition hover:text-navy-950"
             >
               Services
             </Link>
-            <span aria-hidden="true" className="text-slate-400">
+            <span aria-hidden="true" className="text-navy-400">
               /
             </span>
-            <span className="font-medium text-white">{title}</span>
+            <span className="font-semibold text-navy-950">{title}</span>
           </div>
 
           <Link
             href="/services"
-            className="inline-flex items-center gap-1.5 font-semibold text-emerald-brand-400 hover:text-emerald-brand-300 transition"
+            className="inline-flex items-center gap-1.5 font-semibold text-navy-950 hover:text-emerald-brand-700 transition"
           >
             <svg
               className="h-4 w-4"
@@ -81,31 +75,27 @@ export default function ServiceHero({ service }: ServiceHeroProps) {
           <div>
             <div className="flex flex-wrap items-center gap-3">
               {service.data.status && (
-                <Badge
-                  variant="emerald"
-                  className="border-emerald-brand-400/30 bg-emerald-brand-500/15 text-emerald-brand-300 gap-1.5"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-brand-400 animate-pulse" />
+                <Badge variant="default" className="font-bold">
                   {service.data.status}
                 </Badge>
               )}
               <Badge
                 variant="outline"
-                className="border-white/20 bg-white/5 text-emerald-brand-400 text-xs font-bold uppercase tracking-[0.18em]"
+                className="border-navy-200 bg-navy-50 text-navy-950 text-xs font-bold uppercase tracking-[0.18em]"
               >
-                Specialized Service
+                Agency Capability
               </Badge>
             </div>
 
             <h1
               id="service-heading"
-              className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl leading-tight"
+              className="mt-4 text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl lg:text-5xl leading-tight"
             >
               {title}
             </h1>
 
             {service.data.short_description && (
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-navy-700 sm:text-lg">
                 {service.data.short_description}
               </p>
             )}
@@ -113,10 +103,10 @@ export default function ServiceHero({ service }: ServiceHeroProps) {
             {/* Service Highlights / Fast Facts */}
             <dl className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {service.data.typical_timeline && (
-                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-xs transition hover:border-white/20">
-                  <dt className="flex items-center gap-1.5 text-xs font-medium text-slate-300">
+                <div className="rounded-2xl border border-navy-200 bg-navy-50/80 p-4 transition hover:border-navy-300">
+                  <dt className="flex items-center gap-1.5 text-xs font-medium text-navy-600">
                     <svg
-                      className="h-3.5 w-3.5 text-emerald-brand-400"
+                      className="h-3.5 w-3.5 text-emerald-brand-700"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -130,17 +120,17 @@ export default function ServiceHero({ service }: ServiceHeroProps) {
                     </svg>
                     Typical Timeline
                   </dt>
-                  <dd className="mt-1.5 text-sm font-bold text-white">
+                  <dd className="mt-1.5 text-sm font-bold text-navy-950">
                     {service.data.typical_timeline}
                   </dd>
                 </div>
               )}
 
               {service.data.delivery_model && (
-                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-xs transition hover:border-white/20">
-                  <dt className="flex items-center gap-1.5 text-xs font-medium text-slate-300">
+                <div className="rounded-2xl border border-navy-200 bg-navy-50/80 p-4 transition hover:border-navy-300">
+                  <dt className="flex items-center gap-1.5 text-xs font-medium text-navy-600">
                     <svg
-                      className="h-3.5 w-3.5 text-emerald-brand-400"
+                      className="h-3.5 w-3.5 text-emerald-brand-700"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -154,17 +144,17 @@ export default function ServiceHero({ service }: ServiceHeroProps) {
                     </svg>
                     Delivery Model
                   </dt>
-                  <dd className="mt-1.5 text-sm font-bold text-white">
+                  <dd className="mt-1.5 text-sm font-bold text-navy-950">
                     {service.data.delivery_model}
                   </dd>
                 </div>
               )}
 
               {service.data.starting_price && (
-                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-xs transition hover:border-white/20">
-                  <dt className="flex items-center gap-1.5 text-xs font-medium text-slate-300">
+                <div className="rounded-2xl border border-navy-200 bg-navy-50/80 p-4 transition hover:border-navy-300">
+                  <dt className="flex items-center gap-1.5 text-xs font-medium text-navy-600">
                     <svg
-                      className="h-3.5 w-3.5 text-emerald-brand-400"
+                      className="h-3.5 w-3.5 text-emerald-brand-700"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -178,7 +168,7 @@ export default function ServiceHero({ service }: ServiceHeroProps) {
                     </svg>
                     Investment
                   </dt>
-                  <dd className="mt-1.5 text-sm font-bold text-emerald-brand-300">
+                  <dd className="mt-1.5 text-sm font-bold text-emerald-brand-700">
                     {service.data.starting_price}
                   </dd>
                 </div>
@@ -215,7 +205,6 @@ export default function ServiceHero({ service }: ServiceHeroProps) {
                     asChild
                     size="lg"
                     variant="outline"
-                    className="border-white/20 bg-white/5 text-white hover:border-white/40 hover:bg-white/10 hover:text-white"
                   >
                     <a href="#pricing">View Pricing Plans ↓</a>
                   </Button>
@@ -224,7 +213,7 @@ export default function ServiceHero({ service }: ServiceHeroProps) {
           </div>
 
           {/* Hero Image */}
-          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/15 bg-navy-800 shadow-2xl">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-navy-200 bg-navy-100 shadow-[0_24px_60px_-14px_rgba(15,23,42,0.14)]">
             <PrismicNextImage
               field={service.data.hero_image}
               fill

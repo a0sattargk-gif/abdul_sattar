@@ -24,14 +24,8 @@ export default function ProjectHero({ project }: ProjectHeroProps) {
   return (
     <section
       aria-labelledby="project-detail-heading"
-      className="relative overflow-hidden bg-navy-900 py-12 sm:py-16 lg:py-20"
+      className="relative overflow-hidden bg-navy-950 py-12 sm:py-16 lg:py-20"
     >
-      {/* Ambient background glows */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-28 -top-28 size-96 rounded-full bg-emerald-brand-500/10 blur-3xl" />
-        <div className="absolute right-0 bottom-0 size-96 rounded-full bg-emerald-brand-400/10 blur-3xl" />
-      </div>
-
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(203,213,225,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(203,213,225,0.04)_1px,transparent_1px)] bg-[size:48px_48px]"
@@ -41,25 +35,25 @@ export default function ProjectHero({ project }: ProjectHeroProps) {
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumbs"
-          className="mb-8 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-slate-300"
+          className="mb-8 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-navy-300"
         >
           <div className="flex items-center gap-2">
             <Link
               href="/"
-              className="transition hover:text-emerald-brand-300"
+              className="transition hover:text-white"
             >
               Home
             </Link>
-            <span aria-hidden="true" className="text-slate-400">
+            <span aria-hidden="true" className="text-navy-500">
               /
             </span>
             <Link
               href="/projects"
-              className="transition hover:text-emerald-brand-300"
+              className="transition hover:text-white"
             >
               Projects
             </Link>
-            <span aria-hidden="true" className="text-slate-400">
+            <span aria-hidden="true" className="text-navy-500">
               /
             </span>
             <span className="font-medium text-white">{title}</span>
@@ -67,7 +61,7 @@ export default function ProjectHero({ project }: ProjectHeroProps) {
 
           <Link
             href="/projects"
-            className="inline-flex items-center gap-1.5 font-semibold text-emerald-brand-400 hover:text-emerald-brand-300 transition"
+            className="inline-flex items-center gap-1.5 font-semibold text-navy-200 hover:text-white transition"
           >
             <ArrowLeft className="size-4" />
             All Projects
@@ -79,10 +73,9 @@ export default function ProjectHero({ project }: ProjectHeroProps) {
           <div className="flex flex-wrap items-center justify-center gap-2.5">
             {project.data.featured && (
               <Badge
-                variant="emerald"
-                className="border-emerald-brand-400/30 bg-emerald-brand-500/15 text-emerald-brand-300 gap-1.5"
+                variant="emeraldSolid"
+                className="font-bold"
               >
-                <span className="size-1.5 rounded-full bg-emerald-brand-400" />
                 Featured Case Study
               </Badge>
             )}
@@ -90,7 +83,7 @@ export default function ProjectHero({ project }: ProjectHeroProps) {
             {project.data.industry && (
               <Badge
                 variant="outline"
-                className="border-white/20 bg-white/10 text-white font-bold"
+                className="border-navy-700 bg-navy-900 text-white font-bold"
               >
                 {project.data.industry}
               </Badge>
@@ -99,9 +92,8 @@ export default function ProjectHero({ project }: ProjectHeroProps) {
             {project.data.status && (
               <Badge
                 variant="navyMuted"
-                className="border-white/20 bg-white/5 text-slate-200 gap-1.5"
+                className="border-navy-700 bg-navy-900 text-navy-200"
               >
-                <span className="size-1.5 rounded-full bg-emerald-brand-400 animate-pulse" />
                 {project.data.status}
               </Badge>
             )}
@@ -115,7 +107,7 @@ export default function ProjectHero({ project }: ProjectHeroProps) {
           </h1>
 
           {description && (
-            <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-slate-200 sm:text-lg">
+            <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-navy-200 sm:text-lg">
               {description}
             </p>
           )}

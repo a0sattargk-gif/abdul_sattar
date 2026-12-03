@@ -7,35 +7,35 @@ interface BlogAuthorBioProps {
 }
 
 export default function BlogAuthorBio({
-  authorName = "Abdul Sattar",
+  authorName = "Sattar Web Studio Editorial",
 }: BlogAuthorBioProps) {
-  const name = authorName || "Abdul Sattar";
+  const name = authorName || "Sattar Web Studio Editorial";
 
   return (
     <aside
       aria-labelledby="author-bio-heading"
-      className="mt-14 overflow-hidden rounded-3xl border border-white/10 bg-[#0b1120]/80 p-6 backdrop-blur-xl sm:p-8"
+      className="mt-14 overflow-hidden rounded-3xl border border-navy-200 bg-navy-50/80 p-6 shadow-sm sm:p-8"
     >
       <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-        <div className="relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-2xl border-2 border-emerald-500/40 shadow-xl">
+        <div className="relative flex h-20 w-20 flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-emerald-brand-500/40 bg-navy-950 p-3 shadow-md">
           <Image
-            src="/images/abdul-sattar.webp"
-            alt={`${name} - Full-Stack Software Engineer`}
-            fill
-            sizes="80px"
-            className="object-cover"
+            src="/images/logo-mark.png"
+            alt={`${name} - Sattar Web Studio`}
+            width={64}
+            height={28}
+            className="h-auto w-full object-contain"
           />
         </div>
 
         <div className="flex-1 text-center sm:text-left">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-                Written by
+              <p className="text-xs font-bold uppercase tracking-wider text-emerald-brand-700">
+                Published by
               </p>
               <h3
                 id="author-bio-heading"
-                className="text-xl font-extrabold text-white"
+                className="text-xl font-extrabold text-navy-950"
               >
                 {name}
               </h3>
@@ -44,39 +44,38 @@ export default function BlogAuthorBio({
             <div className="flex items-center justify-center sm:justify-start gap-3">
               <Link
                 href="/about"
-                className="text-xs font-bold text-slate-200 hover:text-emerald-400 underline underline-offset-4 transition"
+                className="text-xs font-bold text-navy-800 hover:text-emerald-brand-700 underline underline-offset-4 transition"
               >
                 About Our Studio
               </Link>
-              <span aria-hidden="true" className="text-slate-400">
+              <span aria-hidden="true" className="text-navy-400">
                 •
               </span>
               <a
                 href={createMailtoLink(PRIMARY_CONTACT_EMAIL, "Blog Inquiry")}
-                className="text-xs font-bold text-slate-200 hover:text-emerald-400 underline underline-offset-4 transition"
+                className="text-xs font-bold text-navy-800 hover:text-emerald-brand-700 underline underline-offset-4 transition"
               >
                 Email
               </a>
-              <span aria-hidden="true" className="text-slate-400">
+              <span aria-hidden="true" className="text-navy-400">
                 •
               </span>
               <Link
                 href="/contact"
-                className="text-xs font-bold text-emerald-400 hover:text-emerald-300 underline underline-offset-4 transition"
+                className="text-xs font-bold text-emerald-brand-700 hover:text-emerald-brand-800 underline underline-offset-4 transition"
               >
                 Get in Touch
               </Link>
             </div>
           </div>
 
-          <p className="mt-3 text-sm leading-relaxed text-slate-200">
-            Full-stack software engineer and founder of{" "}
-            <strong className="text-white font-semibold">
+          <p className="mt-3 text-sm leading-relaxed text-navy-700">
+            Written by the engineering team at{" "}
+            <strong className="font-semibold text-navy-950">
               Sattar Web Studio
             </strong>
-            . Specializing in high-performance web applications, robust backend
-            architectures, and scalable cloud systems using React, Next.js,
-            Node.js, NestJS, and PostgreSQL.
+            . Specializing in high-performance web applications, Shopify &amp; WordPress
+            architecture, robust backend systems, and scalable cloud infrastructure.
           </p>
         </div>
       </div>

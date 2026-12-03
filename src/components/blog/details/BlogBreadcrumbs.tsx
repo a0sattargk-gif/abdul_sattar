@@ -12,37 +12,37 @@ export default function BlogBreadcrumbs({
   return (
     <nav
       aria-label="Breadcrumbs"
-      className="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-slate-300 mb-6"
+      className="mb-6 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-navy-600"
     >
       <div className="flex items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap">
         <Link
           href="/"
-          className="transition-colors hover:text-emerald-400"
+          className="transition-colors hover:text-emerald-brand-700"
         >
           Home
         </Link>
-        <span aria-hidden="true" className="text-slate-400">
+        <span aria-hidden="true" className="text-navy-400">
           /
         </span>
         <Link
           href="/blog"
-          className="transition-colors hover:text-emerald-400"
+          className="transition-colors hover:text-emerald-brand-700"
         >
           Blog
         </Link>
         {category && (
           <>
-            <span aria-hidden="true" className="text-slate-400">
+            <span aria-hidden="true" className="text-navy-400">
               /
             </span>
-            <span className="text-slate-200 font-medium">{category}</span>
+            <span className="font-medium text-navy-800">{category}</span>
           </>
         )}
-        <span aria-hidden="true" className="text-slate-400">
+        <span aria-hidden="true" className="text-navy-400">
           /
         </span>
         <span
-          className="max-w-[160px] sm:max-w-[260px] truncate font-medium text-white"
+          className="max-w-[160px] sm:max-w-[260px] truncate font-semibold text-navy-950"
           title={title}
         >
           {title}
@@ -51,7 +51,7 @@ export default function BlogBreadcrumbs({
 
       <Link
         href="/blog"
-        className="inline-flex items-center gap-1.5 font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
+        className="inline-flex items-center gap-1.5 font-semibold text-emerald-brand-700 hover:text-emerald-brand-800 transition-colors"
       >
         <svg
           aria-hidden="true"

@@ -1,71 +1,114 @@
-import type { CoreStrengthsContent } from "@/types/about";
+import type { CoreStrengthsContent, EngagementModel } from "@/types/about";
 
 export const ABOUT_CORE_STRENGTHS: CoreStrengthsContent = {
-  eyebrow: "Engineering Principles",
-  title: "Architectural standards that create tangible product value",
+  eyebrow: "Studio Culture & Standards",
+  title: "Why ambitious teams partner with Sattar Web Studio",
   description:
-    "How disciplined engineering practices translate into faster feature velocity, lower maintenance costs, and better product reliability.",
+    "Our agency exists to give founders and engineering leaders senior-caliber product execution without enterprise overhead or fragile codebases.",
 
   items: [
     {
-      id: "architecture",
-      title: "Clean Modular Architecture",
+      id: "senior-execution",
+      title: "Senior-Led Execution, Zero Middlemen",
       description:
-        "Structuring codebases with clear domain boundaries, strong separation of concerns, and reusable components.",
+        "You work directly with the engineers architecting and shipping your product—never routed through layers of non-technical account managers.",
       clientBenefit:
-        "Reduces long-term technical debt and allows your team to ship new features faster without breaking existing code.",
-      icon: "architecture",
+        "Decisions happen in hours instead of weeks, keeping technical context sharp and scope aligned.",
+      icon: "delivery",
       points: [
-        "Modular domain-driven design",
-        "Strict TypeScript typing throughout",
-        "Reusable, documented UI patterns",
+        "Direct Slack & GitHub collaboration",
+        "Same architects from scoping to launch",
+        "Proactive technical trade-off guidance",
       ],
       order: 1,
     },
     {
-      id: "system-design",
-      title: "System Design & Scalability",
+      id: "clean-architecture",
+      title: "Modular, Handoff-Ready Codebases",
       description:
-        "Architecting distributed systems, modular services, and database pipelines engineered for high throughput and fault tolerance.",
+        "Every repository is structured with clear domain boundaries, strict TypeScript contracts, and documented conventions.",
       clientBenefit:
-        "Guarantees your platform stays fast, stable, and responsive under heavy user traffic with zero infrastructure bottlenecks.",
-      icon: "system-design",
+        "Reduces long-term maintenance costs and empowers your internal team to take over smoothly whenever ready.",
+      icon: "architecture",
       points: [
-        "Distributed system patterns & microservices",
-        "Database indexing & schema optimization",
-        "Redis caching & load resilience",
+        "Domain-driven folder boundaries",
+        "Strict TypeScript & linting rules",
+        "Comprehensive setup & ADRs",
       ],
       order: 2,
     },
     {
-      id: "full-stack",
-      title: "Resilient Full-Stack Systems",
+      id: "commerce-saas",
+      title: "Custom SaaS & Commerce Versatility",
       description:
-        "Connecting clean frontend interfaces with robust backend APIs, relational database schemas, and caching layers.",
+        "From bespoke Next.js applications and backend APIs to conversion-focused Shopify stores and headless WordPress builds.",
       clientBenefit:
-        "Delivers sub-second response times, handles traffic surges smoothly, and prevents runtime crashes.",
+        "One cohesive studio partner across your marketing flagship, commerce revenue engine, and core web app.",
       icon: "full-stack",
       points: [
-        "Optimized PostgreSQL queries & indices",
-        "Type-safe REST & GraphQL endpoints",
-        "Redis caching for peak performance",
+        "Full-stack React, Next.js & Node.js",
+        "Custom Shopify themes & storefronts",
+        "Scalable WordPress & headless CMS",
       ],
       order: 3,
     },
     {
-      id: "delivery",
-      title: "Pragmatic, Transparent Delivery",
+      id: "scale-resilience",
+      title: "Built for Uptime & Scale",
       description:
-        "Direct communication, proactive problem-solving, and continuous integration testing before any code reaches production.",
+        "Relational schema indexing, Redis caching layers, resilient webhooks, and automated deployment pipelines baked in from sprint one.",
       clientBenefit:
-        "Eliminates guesswork with clear timelines, transparent progress updates, and reliable production deployments.",
-      icon: "delivery",
+        "Keeps page loads sub-second and prevents costly rewrites as your user base and order volume grow.",
+      icon: "system-design",
       points: [
-        "Direct developer collaboration",
-        "Automated CI/CD workflows",
-        "Production observability & logging",
+        "Indexed PostgreSQL & Redis caching",
+        "Zero-downtime CI/CD releases",
+        "Production monitoring & alerts",
       ],
       order: 4,
     },
   ],
 };
+
+export const STUDIO_ENGAGEMENT_MODELS: EngagementModel[] = [
+  {
+    id: "fixed-scope",
+    badge: "Milestone Driven",
+    title: "Fixed-Scope Product Build",
+    description:
+      "Ideal when launching a new web application, custom Shopify storefront, WordPress flagship, or platform MVP on a defined budget and timeline.",
+    bestFor: "MVP launches, platform rebuilds & commerce migrations",
+    highlights: [
+      "Upfront technical blueprint & fixed quote",
+      "Defined milestone sign-offs",
+      "Full IP handover on completion",
+    ],
+  },
+  {
+    id: "dedicated-pod",
+    badge: "Most Popular",
+    title: "Dedicated Studio Engineering Pod",
+    description:
+      "Embedded full-cycle engineering velocity alongside your product leadership—shipping continuous weekly releases without multi-month recruiting cycles.",
+    bestFor: "Funded startups & scaling SaaS teams",
+    highlights: [
+      "Weekly sprint planning & staging demos",
+      "Frontend, backend & cloud architecture included",
+      "Flexible priority pivots month-to-month",
+    ],
+    featured: true,
+  },
+  {
+    id: "growth-retainer",
+    badge: "Ongoing Advisory",
+    title: "Evolution & Performance Retainer",
+    description:
+      "Reliable post-launch engineering coverage for performance tuning, feature iterations, third-party integrations, and infrastructure governance.",
+    bestFor: "Live products needing senior stewardship",
+    highlights: [
+      "Guaranteed monthly engineering hours",
+      "Core Web Vitals & dependency maintenance",
+      "Priority architectural troubleshooting",
+    ],
+  },
+];

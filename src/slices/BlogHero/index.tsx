@@ -36,11 +36,12 @@ export default function BlogHero({ slice, context }: BlogHeroProps) {
 
 function ArticleAuthorMeta({
   post,
+  light = false,
 }: {
   post?: BlogPostDocument;
   light?: boolean;
 }) {
-  const authorName = post?.data?.author_name || "Abdul Sattar";
+  const authorName = post?.data?.author_name || "Sattar Web Studio";
   const publishedDate = post?.first_publication_date
     ? new Intl.DateTimeFormat("en-US", {
         month: "short",
@@ -51,21 +52,21 @@ function ArticleAuthorMeta({
 
   return (
     <div className="flex items-center gap-3 text-left">
-      <div className="relative h-11 w-11 flex-shrink-0 overflow-hidden rounded-full border border-emerald-500/30 shadow-[0_0_12px_rgba(16,185,129,0.2)]">
+      <div className="relative flex h-11 w-11 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-emerald-brand-500/40 bg-navy-950 p-2 shadow-sm">
         <Image
-          src="/images/abdul-sattar.webp"
+          src="/images/logo-mark.png"
           alt={authorName}
-          fill
-          sizes="44px"
-          className="object-cover"
+          width={36}
+          height={16}
+          className="h-auto w-full object-contain"
         />
       </div>
       <div>
-        <p className="text-sm font-bold text-white">
+        <p className={`text-sm font-bold ${light ? "text-navy-950" : "text-white"}`}>
           {authorName}
         </p>
-        <div className="flex items-center gap-2 text-xs text-slate-300">
-          <span>Full-Stack Engineer</span>
+        <div className={`flex items-center gap-2 text-xs ${light ? "text-navy-600" : "text-slate-300"}`}>
+          <span>Engineering Studio</span>
           {publishedDate && (
             <>
               <span aria-hidden="true">•</span>
@@ -93,20 +94,20 @@ function ThumbnailHero({
   const readingTime = post?.data?.reading_time;
 
   return (
-    <header className="border-b border-white/10 bg-transparent pt-8 pb-12 sm:pt-12 sm:pb-16">
+    <header className="border-b border-navy-200 bg-white pt-8 pb-12 sm:pt-12 sm:pb-16">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <BlogBreadcrumbs category={category} title={title} />
 
         <div className="mt-4 flex flex-wrap items-center gap-2.5">
           {category && (
-            <span className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-400">
+            <span className="inline-flex items-center rounded-full border border-navy-200 bg-navy-950 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
               {category}
             </span>
           )}
           {readingTime && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-200">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-navy-200 bg-navy-50 px-3 py-1 text-xs font-medium text-navy-700">
               <svg
-                className="w-3.5 h-3.5 text-emerald-400"
+                className="w-3.5 h-3.5 text-emerald-brand-700"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -123,22 +124,22 @@ function ThumbnailHero({
           )}
         </div>
 
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl leading-tight sm:leading-tight">
+        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl lg:text-5xl leading-tight sm:leading-tight">
           {title}
         </h1>
 
         {description && (
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-200 sm:text-lg sm:leading-8">
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-navy-700 sm:text-lg sm:leading-8">
             {description}
           </p>
         )}
 
-        <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-t border-white/10 pt-6">
-          <ArticleAuthorMeta post={post} />
+        <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-t border-navy-200 pt-6">
+          <ArticleAuthorMeta post={post} light />
           <BlogShareBar title={title} />
         </div>
 
-        <div className="relative mt-8 sm:mt-10 aspect-[16/9] w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 bg-black/60 shadow-2xl">
+        <div className="relative mt-8 sm:mt-10 aspect-[16/9] w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-navy-200 bg-navy-100 shadow-[0_24px_55px_-14px_rgba(15,23,42,0.14)]">
           <PrismicNextImage
             field={slice.primary.hero_image}
             fill
@@ -166,7 +167,7 @@ function BackgroundImageHero({
   const readingTime = post?.data?.reading_time;
 
   return (
-    <header className="relative min-h-[500px] overflow-hidden bg-transparent py-16 sm:py-20 lg:py-24">
+    <header className="relative min-h-[500px] overflow-hidden bg-navy-950 py-16 sm:py-20 lg:py-24">
       <PrismicNextImage
         field={slice.primary.background_image}
         fill
@@ -177,7 +178,7 @@ function BackgroundImageHero({
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#030712] via-[#030712]/80 to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/80 to-transparent"
       />
 
       <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -185,14 +186,14 @@ function BackgroundImageHero({
 
         <div className="mt-4 flex flex-wrap items-center gap-2.5">
           {category && (
-            <span className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-400">
+            <span className="inline-flex items-center rounded-full border border-navy-700 bg-navy-900 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
               {category}
             </span>
           )}
           {readingTime && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-200">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-navy-700 bg-navy-900 px-3 py-1 text-xs font-medium text-navy-200">
               <svg
-                className="w-3.5 h-3.5 text-emerald-400"
+                className="w-3.5 h-3.5 text-emerald-brand-500"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -214,12 +215,12 @@ function BackgroundImageHero({
         </h1>
 
         {description && (
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-200 sm:text-lg sm:leading-8">
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-navy-200 sm:text-lg sm:leading-8">
             {description}
           </p>
         )}
 
-        <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-t border-white/10 pt-6">
+        <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-t border-white/15 pt-6">
           <ArticleAuthorMeta post={post} />
           <BlogShareBar title={title} />
         </div>
@@ -241,20 +242,20 @@ function SimpleHero({
   const readingTime = post?.data?.reading_time;
 
   return (
-    <header className="border-b border-white/10 bg-transparent pt-8 pb-12 sm:pt-12 sm:pb-16">
+    <header className="border-b border-navy-200 bg-white pt-8 pb-12 sm:pt-12 sm:pb-16">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <BlogBreadcrumbs category={category} title={title} />
 
         <div className="mt-4 flex flex-wrap items-center gap-2.5">
           {category && (
-            <span className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-400">
+            <span className="inline-flex items-center rounded-full border border-navy-200 bg-navy-950 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
               {category}
             </span>
           )}
           {readingTime && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-200">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-navy-200 bg-navy-50 px-3 py-1 text-xs font-medium text-navy-700">
               <svg
-                className="w-3.5 h-3.5 text-emerald-400"
+                className="w-3.5 h-3.5 text-emerald-brand-700"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -271,18 +272,18 @@ function SimpleHero({
           )}
         </div>
 
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl leading-tight sm:leading-tight">
+        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl lg:text-5xl leading-tight sm:leading-tight">
           {title}
         </h1>
 
         {description && (
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-200 sm:text-lg sm:leading-8">
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-navy-700 sm:text-lg sm:leading-8">
             {description}
           </p>
         )}
 
-        <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-t border-white/10 pt-6">
-          <ArticleAuthorMeta post={post} />
+        <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-t border-navy-200 pt-6">
+          <ArticleAuthorMeta post={post} light />
           <BlogShareBar title={title} />
         </div>
       </div>

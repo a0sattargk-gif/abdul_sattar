@@ -3,7 +3,7 @@ import { filter } from "@prismicio/client";
 import { createClient } from "@/prismicio";
 import type { FeaturedService } from "@/types/home/featured-service";
 
-const HOME_SERVICE_LIMIT = 4;
+const HOME_SERVICE_LIMIT = 8;
 
 export async function getFeaturedServices(): Promise<FeaturedService[]> {
   const client = createClient();
@@ -28,13 +28,32 @@ export async function getFeaturedServices(): Promise<FeaturedService[]> {
   return services
     .filter((service) => Boolean(service.uid))
     .slice(0, HOME_SERVICE_LIMIT)
-    .map((service) => ({
-      id: service.id,
-      uid: service.uid!,
-      name: service.data.service_name ?? "",
-      description: service.data.short_description ?? "",
-      image: service.data.card_image,
-      timeline: service.data.typical_timeline ?? null,
-      deliveryModel: service.data.delivery_model ?? null,
-    }));
+    .map((service) => {
+      const technologies = Array.from(
+        new Set(
+          service.data.technologies.flatMap((item) =>
+            item.technology
+              ? item.technology
+                  .split(/[\r\n,]+/)
+                  .map((t) => t.trim())
+                  .filter(Boolean)
+              : [],
+          ),
+        ),
+      ).slice(0, 4);
+
+      return {
+        id: service.id,
+        uid: service.uid!,
+        name: service.data.service_name ?? "",
+        description: service.data.short_description ?? "",
+        image: service.data.card_image?.url
+          ? service.data.card_image
+          : service.data.hero_image,
+        timeline: service.data.typical_timeline ?? null,
+        deliveryModel: service.data.delivery_model ?? null,
+        startingPrice: service.data.starting_price ?? null,
+        technologies,
+      };
+    });
 }

@@ -87,7 +87,7 @@ export default function Navbar() {
   }, [isMobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#030712]/80 backdrop-blur-2xl shadow-[0_4px_30px_rgba(0,0,0,0.6)]">
+    <header className="sticky top-0 z-50 border-b border-navy-200/80 bg-white/90 backdrop-blur-xl shadow-[0_4px_24px_-6px_rgba(15,23,42,0.06)]">
       <nav aria-label="Main navigation">
         <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
           <NavbarBrand onClick={closeMobileMenu} />

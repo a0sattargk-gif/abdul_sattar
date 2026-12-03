@@ -26,11 +26,11 @@ export default function ServiceCard({
     : service.data.hero_image;
 
   return (
-    <Card3D className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0b1120]/80 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:border-emerald-500/40 hover:shadow-[0_0_35px_rgba(16,185,129,0.15)]">
+    <Card3D className="group flex h-full flex-col overflow-hidden rounded-3xl border border-navy-200 bg-white shadow-[0_14px_35px_-12px_rgba(15,23,42,0.08)] transition-all duration-300 hover:border-emerald-brand-500/50 hover:shadow-[0_24px_55px_-14px_rgba(15,23,42,0.16)]">
       <Link
         href={`/services/${service.uid}`}
         aria-label={`View ${title} service`}
-        className="relative block aspect-[16/10] overflow-hidden bg-[#030712]"
+        className="relative block aspect-[16/10] overflow-hidden bg-navy-100"
       >
         <PrismicNextImage
           field={cardImage}
@@ -43,13 +43,12 @@ export default function ServiceCard({
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b1120] via-transparent to-transparent opacity-80"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/35 via-transparent to-transparent"
         />
 
         {service.data.status && (
           <div className="absolute bottom-4 left-4 z-20">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-md">
-              <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="inline-flex items-center rounded-full border border-navy-200 bg-white/95 px-3 py-1 text-xs font-semibold text-navy-950 shadow-sm backdrop-blur-md">
               {service.data.status}
             </span>
           </div>
@@ -57,16 +56,16 @@ export default function ServiceCard({
       </Link>
 
       <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <h2 className="text-2xl font-bold tracking-tight text-white transition-colors duration-200 group-hover:text-emerald-400">
+        <h2 className="text-2xl font-bold tracking-tight text-navy-950 transition-colors duration-200 group-hover:text-emerald-brand-700">
           <Link
             href={`/services/${service.uid}`}
-            className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-brand-600"
           >
             {title}
           </Link>
         </h2>
 
-        <p className="mt-3 text-sm leading-7 text-cool-gray-300">
+        <p className="mt-3 text-sm leading-7 text-navy-700">
           {description}
         </p>
 
@@ -80,7 +79,7 @@ export default function ServiceCard({
                 <li key={item.technology}>
                   <Badge
                     variant="secondary"
-                    className="border-white/10 bg-white/[0.04] text-cool-gray-300 hover:text-white"
+                    className="border-navy-200 bg-navy-50 text-navy-800 hover:text-navy-950"
                   >
                     {item.technology}
                   </Badge>
@@ -94,7 +93,7 @@ export default function ServiceCard({
           <Button
             asChild
             variant="ghost"
-            className="group/link -ml-4 px-4 font-semibold text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10"
+            className="group/link -ml-4 px-4 font-bold text-emerald-brand-700 hover:bg-emerald-brand-50 hover:text-emerald-brand-800"
           >
             <Link href={`/services/${service.uid}`}>
               View Service

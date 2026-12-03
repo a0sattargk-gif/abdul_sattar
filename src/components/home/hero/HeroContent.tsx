@@ -1,53 +1,44 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import type { HomeHeroContent } from "@/types/home";
 
 interface HeroContentProps {
   content: HomeHeroContent;
 }
 
-export default function HeroContent({
-  content,
-}: HeroContentProps) {
+export default function HeroContent({ content }: HeroContentProps) {
   return (
-    <div className="relative max-w-3xl">
-      <div className="flex items-center gap-3">
-        <span aria-hidden="true" className="relative flex size-2.5">
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-brand-400 opacity-60 motion-reduce:animate-none" />
-          <span className="relative inline-flex size-2.5 rounded-full bg-emerald-brand-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" />
-        </span>
-        <Badge
-          variant="emerald"
-          className="border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-emerald-brand-400 backdrop-blur-md"
-        >
-          {content.eyebrow}
-        </Badge>
-      </div>
+    <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
+      <Badge
+        variant="outline"
+        className="border-navy-200 bg-white/95 px-4 py-1 text-xs font-bold uppercase tracking-[0.2em] text-navy-950 shadow-xs backdrop-blur-sm"
+      >
+        {content.eyebrow}
+      </Badge>
 
       <h1
         id="home-hero-heading"
-        className="mt-6 max-w-3xl text-[2.75rem] font-extrabold leading-[0.99] tracking-[-0.05em] text-white sm:text-6xl lg:text-[4.6rem]"
+        className="mt-6 max-w-3xl text-3xl font-extrabold leading-[1.12] tracking-[-0.03em] text-navy-950 sm:text-4xl lg:text-5xl"
       >
         {content.title}{" "}
-        <span className="relative inline bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
+        <span className="text-emerald-brand-600">
           {content.highlightedText}
-          <span aria-hidden="true" className="absolute -bottom-2 left-0 h-1.5 w-2/5 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 shadow-[0_0_12px_rgba(52,211,153,0.8)] sm:-bottom-3 sm:h-2" />
         </span>
       </h1>
 
-      <p className="mt-7 max-w-xl border-l-2 border-emerald-500/50 pl-5 text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
+      <p className="mt-6 max-w-2xl text-base leading-7 text-navy-700 sm:text-lg sm:leading-8">
         {content.description}
       </p>
 
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+      <div className="mt-8 flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row">
         <Button
           asChild
           size="lg"
           variant="default"
-          className="group min-h-12 rounded-xl bg-emerald-brand-500 font-bold text-navy-950 shadow-[0_0_25px_rgba(16,185,129,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-brand-400 hover:shadow-[0_0_35px_rgba(16,185,129,0.6)]"
+          className="group min-h-12 w-full rounded-xl bg-emerald-brand-600 px-7 font-bold text-white shadow-[0_12px_28px_-6px_rgba(5,150,105,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-brand-700 hover:shadow-[0_16px_34px_-6px_rgba(5,150,105,0.55)] sm:w-auto"
         >
           <Link
             href={content.primaryAction.href}
@@ -62,7 +53,7 @@ export default function HeroContent({
           asChild
           size="lg"
           variant="outline"
-          className="min-h-12 rounded-xl border-white/15 bg-white/[0.04] font-bold text-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/10"
+          className="min-h-12 w-full rounded-xl border-navy-200 bg-white/90 px-7 font-bold text-navy-900 shadow-sm backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-navy-300 hover:bg-navy-50 hover:text-navy-950 sm:w-auto"
         >
           <Link
             href={content.secondaryAction.href}
@@ -71,26 +62,6 @@ export default function HeroContent({
             {content.secondaryAction.label}
           </Link>
         </Button>
-      </div>
-
-      <div className="mt-10 border-t border-white/10 pt-5">
-        <p className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-slate-300">Tools &amp; disciplines</p>
-        <ul
-          role="list"
-          aria-label="Core technologies"
-          className="flex flex-wrap gap-2"
-        >
-          {content.technologies.map((technology) => (
-            <li key={technology}>
-              <Badge
-                variant="secondary"
-                className="rounded-lg border border-white/10 bg-white/[0.04] font-mono text-[11px] font-medium text-slate-200 backdrop-blur-sm transition-all duration-200 hover:border-emerald-400/40 hover:bg-emerald-500/10 hover:text-emerald-300"
-              >
-                {technology}
-              </Badge>
-            </li>
-          ))}
-        </ul>
       </div>
     </div>
   );

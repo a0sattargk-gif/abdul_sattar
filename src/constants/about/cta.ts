@@ -1,22 +1,22 @@
 import type { AboutCTAContent } from "@/types/about";
 
 export const ABOUT_CTA_CONTENT: AboutCTAContent = {
-  eyebrow: "Work Together",
+  eyebrow: "Partner With Sattar Web Studio",
 
-  title: "Have a product or development challenge in mind?",
+  title: "Ready to move your product roadmap forward with confidence?",
 
   description:
-    "Let’s discuss the requirements and define the best technical direction.",
+    "Tell us what you are building or scaling. Our engineering team will review your goals and recommend the cleanest technical path forward.",
 
   primaryAction: {
-    label: "Discuss a Project",
+    label: "Schedule a Discovery Call",
     href: "/contact",
-    ariaLabel: "Contact Sattar Web Studio to discuss a software project",
+    ariaLabel: "Contact Sattar Web Studio to schedule a discovery call",
   },
 
   secondaryAction: {
-    label: "View Selected Work",
-    href: "/projects",
-    ariaLabel: "View selected software development projects",
+    label: "Browse Capabilities",
+    href: "/services",
+    ariaLabel: "Browse Sattar Web Studio engineering services",
   },
 };

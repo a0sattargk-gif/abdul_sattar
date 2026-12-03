@@ -8,11 +8,11 @@ interface ServicePricingProps {
   plans: ServiceDocument["data"]["pricing_plans"];
 }
 
-const darkFeatureComponents: JSXMapSerializer = {
+const lightFeatureComponents: JSXMapSerializer = {
   listItem: ({ children }) => (
-    <li className="flex items-start gap-3 text-sm leading-relaxed text-slate-200">
+    <li className="flex items-start gap-3 text-sm leading-relaxed text-navy-700">
       <svg
-        className="mt-1 size-4 shrink-0 text-emerald-400"
+        className="mt-1 size-4 shrink-0 text-emerald-brand-600"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -32,9 +32,39 @@ const darkFeatureComponents: JSXMapSerializer = {
   paragraph: ({ children }) => <p className="inline">{children}</p>,
 };
 
-const darkDescComponents: JSXMapSerializer = {
+const lightDescComponents: JSXMapSerializer = {
   paragraph: ({ children }) => (
-    <p className="mt-2 text-sm leading-relaxed text-slate-300">{children}</p>
+    <p className="mt-2 text-sm leading-relaxed text-navy-600">{children}</p>
+  ),
+};
+
+const featuredFeatureComponents: JSXMapSerializer = {
+  listItem: ({ children }) => (
+    <li className="flex items-start gap-3 text-sm leading-relaxed text-navy-200">
+      <svg
+        className="mt-1 size-4 shrink-0 text-emerald-brand-500"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        aria-hidden="true"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M4.5 12.75l6 6 9-13.5"
+        />
+      </svg>
+      <span>{children}</span>
+    </li>
+  ),
+  list: ({ children }) => <ul className="space-y-3">{children}</ul>,
+  paragraph: ({ children }) => <p className="inline">{children}</p>,
+};
+
+const featuredDescComponents: JSXMapSerializer = {
+  paragraph: ({ children }) => (
+    <p className="mt-2 text-sm leading-relaxed text-navy-300">{children}</p>
   ),
 };
 
@@ -58,25 +88,24 @@ export default function ServicePricing({ plans }: ServicePricingProps) {
     <section
       id="pricing"
       aria-labelledby="service-pricing-heading"
-      className="border-b border-white/[0.08] bg-[#030712]/50 py-16 backdrop-blur-md sm:py-24"
+      className="border-b border-navy-200 bg-navy-50/70 py-16 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-emerald-400">
-            <span className="size-1.5 rounded-full bg-emerald-400" />
+          <div className="inline-flex items-center rounded-full border border-navy-200 bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-navy-950">
             Transparent Pricing
           </div>
 
           <h2
             id="service-pricing-heading"
-            className="mt-4 text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl"
+            className="mt-4 text-2xl font-extrabold tracking-tight text-navy-950 sm:text-3xl lg:text-4xl"
           >
             Predictable Investment, Real Impact
           </h2>
 
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
-            Choose the engagement model that matches your current product stage.
-            All tiers feature direct senior execution with zero agency overhead.
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-navy-700 sm:text-base">
+            Choose the engagement model that matches your product roadmap.
+            Every tier includes senior architecture review and dedicated sprint execution.
           </p>
         </div>
 
@@ -89,14 +118,14 @@ export default function ServicePricing({ plans }: ServicePricingProps) {
               <article
                 key={`${plan.plan_name}-${index}`}
                 className={[
-                  "relative flex flex-col justify-between rounded-3xl p-7 backdrop-blur-xl transition duration-300 sm:p-8",
+                  "relative flex flex-col justify-between rounded-3xl p-7 transition duration-300 sm:p-8",
                   isFeatured
-                    ? "z-10 border-2 border-emerald-400 bg-[#0b1120]/95 text-white shadow-[0_0_35px_rgba(16,185,129,0.2)]"
-                    : "border border-white/10 bg-[#0b1120]/80 text-white shadow-2xl hover:border-white/20",
+                    ? "z-10 border-2 border-emerald-brand-600 bg-navy-950 text-white shadow-[0_24px_60px_-14px_rgba(15,23,42,0.35)]"
+                    : "border border-navy-200 bg-white text-navy-950 shadow-sm hover:border-navy-300",
                 ].join(" ")}
               >
                 {isFeatured && (
-                  <span className="absolute -top-3.5 right-6 rounded-full bg-emerald-400 px-3.5 py-1 text-xs font-black uppercase tracking-wider text-black shadow-lg">
+                  <span className="absolute -top-3.5 right-6 rounded-full bg-emerald-brand-600 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-md">
                     Recommended
                   </span>
                 )}
@@ -105,7 +134,7 @@ export default function ServicePricing({ plans }: ServicePricingProps) {
                   <div className="flex items-start justify-between">
                     <div>
                       {plan.plan_name && (
-                        <h3 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                        <h3 className={`text-xl font-extrabold tracking-tight sm:text-2xl ${isFeatured ? "text-white" : "text-navy-950"}`}>
                           {plan.plan_name}
                         </h3>
                       )}
@@ -115,8 +144,8 @@ export default function ServicePricing({ plans }: ServicePricingProps) {
                           className={[
                             "mt-1 text-xs font-semibold uppercase tracking-wider",
                             isFeatured
-                              ? "text-slate-300"
-                              : "text-slate-400",
+                              ? "text-navy-300"
+                              : "text-navy-600",
                           ].join(" ")}
                         >
                           Typical delivery: {plan.timeline}
@@ -128,28 +157,28 @@ export default function ServicePricing({ plans }: ServicePricingProps) {
                   {plan.plan_description && (
                     <PrismicRichText
                       field={plan.plan_description}
-                      components={darkDescComponents}
+                      components={isFeatured ? featuredDescComponents : lightDescComponents}
                     />
                   )}
 
-                  <div className="mt-6 border-t border-b py-6">
+                  <div className={`mt-6 border-t border-b py-6 ${isFeatured ? "border-navy-800" : "border-navy-200"}`}>
                     {hasCustomPrice ? (
                       <div>
                         <p
-                          className="text-3xl font-extrabold tracking-tight sm:text-4xl text-emerald-400"
+                          className={`text-3xl font-extrabold tracking-tight sm:text-4xl ${isFeatured ? "text-white" : "text-navy-950"}`}
                         >
                           Custom Scope
                         </p>
-                        <p className="mt-1 text-xs font-medium text-slate-300">
+                        <p className={`mt-1 text-xs font-medium ${isFeatured ? "text-navy-300" : "text-navy-600"}`}>
                           Tailored quote based on your exact requirements
                         </p>
                       </div>
                     ) : (
                       <div>
-                        <p className="text-3xl font-extrabold tracking-tight sm:text-4xl text-white">
+                        <p className={`text-3xl font-extrabold tracking-tight sm:text-4xl ${isFeatured ? "text-white" : "text-navy-950"}`}>
                           {plan.price}
                         </p>
-                        <p className="mt-1 text-xs font-medium text-slate-300">
+                        <p className={`mt-1 text-xs font-medium ${isFeatured ? "text-navy-300" : "text-navy-600"}`}>
                           Fixed-price milestone engagement
                         </p>
                       </div>
@@ -157,26 +186,26 @@ export default function ServicePricing({ plans }: ServicePricingProps) {
                   </div>
 
                   <div className="mt-6">
-                    <p className="text-xs font-bold uppercase tracking-wider mb-4 text-emerald-400">
+                    <p className={`text-xs font-bold uppercase tracking-wider mb-4 ${isFeatured ? "text-navy-300" : "text-emerald-brand-700"}`}>
                       Included in this tier:
                     </p>
 
                     <PrismicRichText
                       field={plan.features}
-                      components={darkFeatureComponents}
+                      components={isFeatured ? featuredFeatureComponents : lightFeatureComponents}
                     />
                   </div>
                 </div>
 
-                <div className="mt-8 border-t border-white/10 pt-6">
+                <div className={`mt-8 border-t pt-6 ${isFeatured ? "border-white/15" : "border-navy-200"}`}>
                   {plan.button && plan.button.link_type !== "Any" ? (
                     <PrismicNextLink
                       field={plan.button}
                       className={[
                         "inline-flex min-h-12 w-full items-center justify-center rounded-xl px-5 py-3.5 text-sm font-extrabold transition duration-200",
                         isFeatured
-                          ? "bg-gradient-to-r from-emerald-500 to-teal-400 text-black shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_25px_rgba(16,185,129,0.5)]"
-                          : "border border-white/15 bg-white/[0.04] text-white hover:border-white/30 hover:bg-white/10",
+                          ? "bg-emerald-brand-500 text-navy-950 hover:bg-emerald-brand-400"
+                          : "border border-navy-200 bg-navy-950 text-white hover:bg-navy-800",
                       ].join(" ")}
                     >
                       Choose This Plan →
@@ -187,8 +216,8 @@ export default function ServicePricing({ plans }: ServicePricingProps) {
                       className={[
                         "inline-flex min-h-12 w-full items-center justify-center rounded-xl px-5 py-3.5 text-sm font-extrabold transition duration-200",
                         isFeatured
-                          ? "bg-gradient-to-r from-emerald-500 to-teal-400 text-black shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_25px_rgba(16,185,129,0.5)]"
-                          : "border border-white/15 bg-white/[0.04] text-white hover:border-white/30 hover:bg-white/10",
+                          ? "bg-emerald-brand-500 text-navy-950 hover:bg-emerald-brand-400"
+                          : "border border-navy-200 bg-navy-950 text-white hover:bg-navy-800",
                       ].join(" ")}
                     >
                       Choose This Plan →
@@ -201,10 +230,10 @@ export default function ServicePricing({ plans }: ServicePricingProps) {
         </div>
 
         {/* Pricing assurance footnotes */}
-        <div className="mt-12 text-center text-xs text-slate-400 max-w-2xl mx-auto">
+        <div className="mt-12 text-center text-xs text-navy-600 max-w-2xl mx-auto font-medium">
           <p>
-            ✓ 100% code ownership &amp; clean Git history &nbsp;•&nbsp; ✓ Direct
-            senior developer communication &nbsp;•&nbsp; ✓ Comprehensive
+            ✓ 100% code ownership &amp; clean Git history &nbsp;•&nbsp; ✓ Dedicated
+            engineering pod communication &nbsp;•&nbsp; ✓ Comprehensive
             technical handover
           </p>
         </div>

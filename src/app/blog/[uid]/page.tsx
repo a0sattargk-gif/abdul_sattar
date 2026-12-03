@@ -192,7 +192,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       url: SITE_URL,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/images/abdul-sattar.webp`,
+        url: `${SITE_URL}/images/logo.png`,
       },
     },
     mainEntityOfPage: {
@@ -209,7 +209,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       />
       <ReadingProgressBar />
 
-      <article className="min-h-screen bg-transparent">
+      <article className="min-h-screen bg-white">
         {/* Editorial Article Header */}
         <BlogPostHeader
           title={title}
@@ -241,8 +241,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </div>
 
               {/* Share & Feedback Bottom Bar */}
-              <div className="mt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-y border-white/10 py-6">
-                <div className="text-sm font-medium text-slate-200">
+              <div className="mt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-y border-navy-200 py-6">
+                <div className="text-sm font-medium text-navy-700">
                   Enjoyed this article? Share it with your network:
                 </div>
                 <BlogShareBar title={title} url={canonicalUrl} />

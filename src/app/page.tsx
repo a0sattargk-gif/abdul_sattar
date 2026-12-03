@@ -8,19 +8,21 @@ import AboutSection from "@/components/home/about/AboutSection";
 import CTASection from "@/components/home/cta/CTASection";
 
 export const metadata: Metadata = {
-  title: "Full-Stack Software Engineer",
+  title: {
+    absolute: "Sattar Web Studio | Digital Product & Software Engineering Agency",
+  },
 
   description:
-    "Full-stack software engineer building scalable web and mobile applications with React, Next.js, Node.js, NestJS, Django REST Framework, PostgreSQL, MongoDB, Supabase, AWS, microservices, and microfrontends.",
+    "Sattar Web Studio is a full-cycle software engineering and digital product agency building scalable web platforms, Shopify & WordPress solutions, mobile apps, APIs, and cloud systems.",
 
   alternates: {
     canonical: "/",
   },
 
   openGraph: {
-    title: "Full-Stack Software Engineer",
+    title: "Sattar Web Studio | Digital Product & Software Engineering Agency",
     description:
-      "Scalable web and mobile application development using modern frontend, backend, cloud, database, and distributed-system technologies.",
+      "Full-cycle digital product and software engineering agency delivering scalable web, mobile, e-commerce, and cloud solutions.",
     type: "website",
     url: "/",
   },

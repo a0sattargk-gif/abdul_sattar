@@ -104,7 +104,7 @@ export default function DesktopNavbar({
         href={CONTACT_NAVIGATION_ITEM.href}
         onClick={closeDropdown}
         aria-current={isContactActive ? "page" : undefined}
-        className="inline-flex min-h-11 items-center justify-center rounded-lg bg-emerald-brand-500 px-5 py-2.5 text-sm font-bold text-navy-950 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-emerald-brand-400 hover:shadow-md"
+        className="inline-flex min-h-11 items-center justify-center rounded-xl bg-emerald-brand-600 px-5 py-2.5 text-sm font-bold text-white shadow-[0_8px_20px_-6px_rgba(5,150,105,0.45)] transition duration-200 hover:-translate-y-0.5 hover:bg-emerald-brand-700 hover:shadow-[0_12px_24px_-6px_rgba(5,150,105,0.55)]"
       >
         {CONTACT_NAVIGATION_ITEM.label}
       </Link>

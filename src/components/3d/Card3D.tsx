@@ -105,7 +105,7 @@ export default function Card3D({
           className="pointer-events-none absolute inset-0 z-30 rounded-[inherit] transition-opacity duration-300"
           style={{
             opacity: glarePosition.opacity,
-            background: `radial-gradient(circle 350px at ${glarePosition.x}% ${glarePosition.y}%, rgba(255, 255, 255, 0.22), rgba(16, 185, 129, 0.12) 40%, transparent 80%)`,
+            background: `radial-gradient(circle 350px at ${glarePosition.x}% ${glarePosition.y}%, rgba(255, 255, 255, 0.32), rgba(16, 185, 129, 0.14) 40%, transparent 80%)`,
           }}
         />
       </div>

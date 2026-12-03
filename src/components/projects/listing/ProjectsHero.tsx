@@ -2,39 +2,30 @@ export default function ProjectsHero() {
   return (
     <section
       aria-labelledby="projects-page-heading"
-      className="relative overflow-hidden border-b border-white/[0.08] bg-[#030712]/60 py-16 backdrop-blur-md sm:py-20 lg:py-24"
+      className="relative overflow-hidden border-b border-navy-200 bg-white py-16 sm:py-20 lg:py-24"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-20 top-0 size-96 rounded-full bg-emerald-500/10 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-20 bottom-0 size-96 rounded-full bg-cyan-500/10 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:48px_48px]"
+        className="pointer-events-none absolute inset-0 cyber-grid opacity-60"
       />
 
       <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold text-emerald-400 backdrop-blur-md">
-          <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          Featured Portfolio
+        <div className="inline-flex items-center rounded-full border border-navy-200 bg-navy-50 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-navy-950">
+          Agency Case Studies
         </div>
 
         <h1
           id="projects-page-heading"
-          className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl"
+          className="mt-6 text-4xl font-extrabold tracking-tight text-navy-950 sm:text-5xl lg:text-6xl"
         >
           Products built around{" "}
-          <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
+          <span className="text-emerald-brand-600">
             real technical challenges
           </span>
         </h1>
 
-        <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-200 sm:text-lg">
-          Explore full-stack engineering, scalable SaaS architectures, real-time systems, and high-impact digital experiences.
+        <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-navy-700 sm:text-lg">
+          Explore full-stack engineering, scalable SaaS architectures, Shopify &amp; WordPress platforms, and high-impact digital experiences.
         </p>
       </div>
     </section>
