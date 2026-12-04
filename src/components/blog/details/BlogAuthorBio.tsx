@@ -17,13 +17,13 @@ export default function BlogAuthorBio({
       className="mt-14 overflow-hidden rounded-3xl border border-navy-200 bg-navy-50/80 p-6 shadow-sm sm:p-8"
     >
       <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-        <div className="relative flex h-20 w-20 flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-emerald-brand-500/40 bg-navy-950 p-3 shadow-md">
+        <div className="flex flex-shrink-0 items-center justify-center rounded-2xl border border-navy-200 bg-white px-4 py-3 shadow-sm">
           <Image
-            src="/images/logo-mark.png"
+            src="/images/sattar-logo-light.webp"
             alt={`${name} - Sattar Web Studio`}
-            width={64}
-            height={28}
-            className="h-auto w-full object-contain"
+            width={1484}
+            height={308}
+            className="h-auto w-[175px] max-w-full"
           />
         </div>
 

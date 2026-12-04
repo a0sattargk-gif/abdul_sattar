@@ -25,9 +25,9 @@ export const metadata: Metadata = {
     url: "/about",
     images: [
       {
-        url: "/images/logo.png",
-        width: 512,
-        height: 512,
+        url: "/images/Sattar%20WebStudio%20Tech%20Logo.webp",
+        width: 1672,
+        height: 941,
         alt: "Sattar Web Studio Digital Product & Software Engineering Agency",
       },
     ],

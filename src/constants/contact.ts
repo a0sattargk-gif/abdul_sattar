@@ -1,7 +1,7 @@
 import { createMailtoLink, PRIMARY_CONTACT_EMAIL } from "@/constants/email";
-import type { ContactDetail, ContactOption } from "@/types/contact";
+import type { ContactDetail, ContactOption, ProjectType } from "@/types/contact";
 
-export const CONTACT_PROJECT_TYPES: ContactOption[] = [
+export const CONTACT_PROJECT_TYPES: ContactOption<ProjectType>[] = [
   {
     value: "web-application",
     label: "Web Application",
@@ -28,45 +28,25 @@ export const CONTACT_PROJECT_TYPES: ContactOption[] = [
   },
 ];
 
-export const CONTACT_BUDGET_OPTIONS: ContactOption[] = [
-  {
-    value: "not-sure",
-    label: "Not sure yet (Need technical discovery)",
-  },
-  {
-    value: "under-3000",
-    label: "Under $3,000 (Architecture Audit / Scoping)",
-  },
-  {
-    value: "3000-8000",
-    label: "$3,000 – $8,000 (Feature Sprint / Module)",
-  },
-  {
-    value: "8000-15000",
-    label: "$8,000 – $15,000 (Full-Cycle MVP / Web Platform)",
-  },
-  {
-    value: "15000-plus",
-    label: "$15,000+ (Enterprise / Dedicated Team Retainer)",
-  },
-];
-
 export const CONTACT_DETAILS: ContactDetail[] = [
   {
     id: "email",
-    label: "Email",
+    label: "Direct Email",
     value: PRIMARY_CONTACT_EMAIL,
+    description: "Best for RFPs, technical specs, or direct executive inquiries.",
     href: createMailtoLink(PRIMARY_CONTACT_EMAIL),
   },
   {
     id: "location",
-    label: "Location",
-    value: "Global Delivery · Operating Remotely",
+    label: "Global Delivery",
+    value: "Operating Remotely Worldwide",
+    description: "Async-ready workflows with overlapping UK, EU, US & MENA hours.",
   },
   {
     id: "availability",
-    label: "Availability",
-    value: "Accepting new client projects & retainer partnerships",
+    label: "Current Availability",
+    value: "Accepting New Projects & Retainers",
+    description: "Initial architecture review and response within 1 business day.",
   },
 ];
 

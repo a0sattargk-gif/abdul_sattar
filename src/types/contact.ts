@@ -6,19 +6,10 @@ export type ProjectType =
   | "existing-project"
   | "other";
 
-export type ProjectBudget =
-  | "not-sure"
-  | "under-1000"
-  | "1000-3000"
-  | "3000-5000"
-  | "5000-plus";
-
 export interface ContactFormData {
   name: string;
   email: string;
-  company: string;
   projectType: ProjectType | "";
-  budget: ProjectBudget | "";
   message: string;
 
   /**
@@ -33,6 +24,7 @@ export interface ContactFormErrors {
   email?: string;
   projectType?: string;
   message?: string;
+  document?: string;
   form?: string;
 }
 
@@ -42,8 +34,8 @@ export interface ContactApiResponse {
   errors?: ContactFormErrors;
 }
 
-export interface ContactOption {
-  value: string;
+export interface ContactOption<T extends string = string> {
+  value: T;
   label: string;
 }
 
@@ -51,5 +43,13 @@ export interface ContactDetail {
   id: string;
   label: string;
   value: string;
+  description: string;
   href?: string;
+}
+
+export interface DocumentSummary {
+  name: string;
+  size: number;
+  mimeType: string;
+  extension: string;
 }

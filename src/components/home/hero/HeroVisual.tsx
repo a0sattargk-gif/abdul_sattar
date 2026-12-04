@@ -113,15 +113,15 @@ export default function HeroVisual() {
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
-                  className="relative z-20 flex size-24 items-center justify-center rounded-full border border-emerald-brand-400/40 bg-navy-950/80 p-4 shadow-[0_0_35px_rgba(16,185,129,0.28)] backdrop-blur-md ring-1 ring-white/15 sm:size-28"
+                  className="relative z-20 flex items-center justify-center rounded-2xl border border-emerald-brand-400/40 bg-navy-950/85 px-5 py-3 shadow-[0_0_35px_rgba(16,185,129,0.28)] backdrop-blur-md ring-1 ring-white/15"
                 >
                   <Image
-                    src="/images/logo-mark.png"
+                    src="/images/sattar-logo-dark.webp"
                     alt="Sattar Web Studio mark"
-                    width={96}
-                    height={36}
+                    width={1484}
+                    height={308}
                     priority
-                    className="h-auto w-full object-contain drop-shadow-[0_0_12px_rgba(52,211,153,0.5)]"
+                    className="h-auto w-[180px] max-w-full drop-shadow-[0_0_12px_rgba(52,211,153,0.45)] sm:w-[220px]"
                   />
                 </m.div>
 

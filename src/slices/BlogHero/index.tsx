@@ -52,13 +52,23 @@ function ArticleAuthorMeta({
 
   return (
     <div className="flex items-center gap-3 text-left">
-      <div className="relative flex h-11 w-11 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-emerald-brand-500/40 bg-navy-950 p-2 shadow-sm">
+      <div
+        className={`flex flex-shrink-0 items-center justify-center rounded-xl border px-3 py-2 shadow-sm ${
+          light
+            ? "border-navy-200 bg-white"
+            : "border-emerald-brand-500/30 bg-navy-950"
+        }`}
+      >
         <Image
-          src="/images/logo-mark.png"
+          src={
+            light
+              ? "/images/sattar-logo-light.webp"
+              : "/images/sattar-logo-dark.webp"
+          }
           alt={authorName}
-          width={36}
-          height={16}
-          className="h-auto w-full object-contain"
+          width={1484}
+          height={308}
+          className="h-auto w-[150px] max-w-full"
         />
       </div>
       <div>

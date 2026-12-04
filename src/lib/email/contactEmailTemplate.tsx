@@ -1,4 +1,5 @@
-import type { ContactFormData } from "@/types/contact";
+import type { ContactFormData, DocumentSummary } from "@/types/contact";
+import { formatFileSize } from "@/utils/documentValidation";
 
 const PROJECT_TYPE_LABELS: Record<string, string> = {
   "web-application": "Web Application",
@@ -7,14 +8,6 @@ const PROJECT_TYPE_LABELS: Record<string, string> = {
   "backend-api": "Backend or API",
   "existing-project": "Existing Project",
   other: "Other",
-};
-
-const BUDGET_LABELS: Record<string, string> = {
-  "not-sure": "Not sure yet",
-  "under-1000": "Under $1,000",
-  "1000-3000": "$1,000 – $3,000",
-  "3000-5000": "$3,000 – $5,000",
-  "5000-plus": "$5,000+",
 };
 
 function escapeHtml(value: string): string {
@@ -32,35 +25,43 @@ export function createContactEmailSubject(data: ContactFormData): string {
   return `Portfolio enquiry: ${projectType} from ${data.name}`;
 }
 
-export function createContactEmailText(data: ContactFormData): string {
+export function createContactEmailText(
+  data: ContactFormData,
+  documentSummary?: DocumentSummary,
+): string {
   const projectType = PROJECT_TYPE_LABELS[data.projectType] ?? "Not provided";
-
-  const budget = BUDGET_LABELS[data.budget] ?? "Not provided";
 
   return [
     "New portfolio contact request",
     "",
     `Name: ${data.name}`,
     `Email: ${data.email}`,
-    `Company: ${data.company || "Not provided"}`,
     `Project type: ${projectType}`,
-    `Budget: ${budget}`,
+    `Attached document: ${
+      documentSummary
+        ? `${documentSummary.name} (${formatFileSize(documentSummary.size)})`
+        : "None"
+    }`,
     "",
-    "Project details:",
+    "Project description:",
     data.message,
   ].join("\n");
 }
 
-export function createContactEmailHtml(data: ContactFormData): string {
+export function createContactEmailHtml(
+  data: ContactFormData,
+  documentSummary?: DocumentSummary,
+): string {
   const projectType = PROJECT_TYPE_LABELS[data.projectType] ?? "Not provided";
-
-  const budget = BUDGET_LABELS[data.budget] ?? "Not provided";
 
   const safeName = escapeHtml(data.name);
   const safeEmail = escapeHtml(data.email);
-  const safeCompany = escapeHtml(data.company || "Not provided");
   const safeProjectType = escapeHtml(projectType);
-  const safeBudget = escapeHtml(budget);
+  const safeDocument = documentSummary
+    ? escapeHtml(
+        `${documentSummary.name} (${formatFileSize(documentSummary.size)})`,
+      )
+    : "None";
   const safeMessage = escapeHtml(data.message).replaceAll("\n", "<br />");
 
   return `
@@ -131,9 +132,8 @@ export function createContactEmailHtml(data: ContactFormData): string {
             >
               ${createTableRow("Name", safeName)}
               ${createTableRow("Email", safeEmail)}
-              ${createTableRow("Company", safeCompany)}
               ${createTableRow("Project type", safeProjectType)}
-              ${createTableRow("Budget", safeBudget)}
+              ${createTableRow("Document", safeDocument)}
             </table>
 
             <div
@@ -152,7 +152,7 @@ export function createContactEmailHtml(data: ContactFormData): string {
                   font-weight: 700;
                 "
               >
-                Project details
+                Project description
               </p>
 
               <p
@@ -198,6 +198,7 @@ function createTableRow(label: string, value: string): string {
           color: #0f172a;
           font-size: 14px;
           font-weight: 600;
+          word-break: break-word;
         "
       >
         ${value}

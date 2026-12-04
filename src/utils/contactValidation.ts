@@ -1,11 +1,11 @@
 import type {
   ContactFormData,
   ContactFormErrors,
-  ProjectBudget,
   ProjectType,
 } from "@/types/contact";
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_PATTERN =
+  /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 
 const PROJECT_TYPES: ProjectType[] = [
   "web-application",
@@ -14,14 +14,6 @@ const PROJECT_TYPES: ProjectType[] = [
   "backend-api",
   "existing-project",
   "other",
-];
-
-const PROJECT_BUDGETS: ProjectBudget[] = [
-  "not-sure",
-  "under-1000",
-  "1000-3000",
-  "3000-5000",
-  "5000-plus",
 ];
 
 export function validateContactForm(data: ContactFormData): ContactFormErrors {
@@ -41,18 +33,14 @@ export function validateContactForm(data: ContactFormData): ContactFormErrors {
 
   if (!email) {
     errors.email = "Please enter your email address.";
-  } else if (!EMAIL_PATTERN.test(email)) {
-    errors.email = "Please enter a valid email address.";
   } else if (email.length > 160) {
     errors.email = "Email address is too long.";
+  } else if (!EMAIL_PATTERN.test(email) || email.includes("..")) {
+    errors.email = "Please enter a valid email address.";
   }
 
   if (!data.projectType || !PROJECT_TYPES.includes(data.projectType)) {
     errors.projectType = "Please select a project type.";
-  }
-
-  if (data.budget && !PROJECT_BUDGETS.includes(data.budget)) {
-    errors.form = "The selected budget is invalid.";
   }
 
   if (!message) {
@@ -62,10 +50,6 @@ export function validateContactForm(data: ContactFormData): ContactFormErrors {
       "Please provide at least 20 characters about your project.";
   } else if (message.length > 3000) {
     errors.message = "Project description must not exceed 3,000 characters.";
-  }
-
-  if (data.company.trim().length > 120) {
-    errors.form = "Company name is too long.";
   }
 
   return errors;
@@ -81,9 +65,7 @@ export function sanitizeContactFormData(
   return {
     name: data.name.trim(),
     email: data.email.trim().toLowerCase(),
-    company: data.company.trim(),
     projectType: data.projectType,
-    budget: data.budget,
     message: data.message.trim(),
     website: data.website.trim(),
   };

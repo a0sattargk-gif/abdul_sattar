@@ -21,23 +21,16 @@ export default function AboutHeroVisual({
         <div className="border-b border-navy-800 bg-navy-950 px-5 py-4 text-white sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 items-center justify-center rounded-lg border border-navy-800 bg-navy-900 px-2.5">
-                <Image
-                  src="/images/logo-mark.png"
-                  alt="Sattar Web Studio mark"
-                  width={56}
-                  height={20}
-                  className="h-5 w-auto object-contain"
-                />
-              </div>
-              <div>
-                <p className="text-sm font-extrabold tracking-tight text-white">
-                  Sattar Web Studio
-                </p>
-                <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-navy-300">
-                  Operating Model
-                </p>
-              </div>
+              <Image
+                src="/images/sattar-logo-dark.webp"
+                alt="Sattar Web Studio mark"
+                width={1484}
+                height={308}
+                className="h-auto w-[155px] max-w-full"
+              />
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-navy-300">
+                Operating Model
+              </p>
             </div>
           </div>
         </div>

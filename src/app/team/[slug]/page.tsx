@@ -52,7 +52,7 @@ export async function generateMetadata({
       url: `/team/${member.slug}`,
       images: [
         {
-          url: member.avatarImage || "/images/logo.png",
+          url: member.avatarImage || "/images/Sattar%20WebStudio%20Tech%20Logo.webp",
           width: 720,
           height: 900,
           alt: `${member.name}, ${member.role} at Sattar Web Studio`,

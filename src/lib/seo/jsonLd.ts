@@ -37,9 +37,9 @@ export function buildOrganizationNode() {
     url: SITE_URL,
     logo: {
       "@type": "ImageObject",
-      url: `${SITE_URL}/images/logo.png`,
+      url: `${SITE_URL}/images/Sattar%20WebStudio%20Tech%20Logo.webp`,
     },
-    image: `${SITE_URL}/images/logo.png`,
+    image: `${SITE_URL}/images/Sattar%20WebStudio%20Tech%20Logo.webp`,
     email: PRIMARY_CONTACT_EMAIL,
     description:
       "Full-cycle software engineering and digital product agency building scalable web platforms, Shopify & WordPress solutions, mobile apps, APIs, and cloud systems.",

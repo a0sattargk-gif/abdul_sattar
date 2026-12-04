@@ -79,13 +79,13 @@ export default function BlogPostHeader({
         {/* Author Bar & Social Sharing */}
         <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-t border-navy-200 pt-6">
           <div className="flex items-center gap-3">
-            <div className="relative flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-emerald-brand-500/40 bg-navy-950 p-2 shadow-sm">
+            <div className="flex flex-shrink-0 items-center justify-center rounded-xl border border-navy-200 bg-white px-3 py-2 shadow-xs">
               <Image
-                src="/images/logo-mark.png"
+                src="/images/sattar-logo-light.webp"
                 alt={authorName || "Sattar Web Studio"}
-                width={40}
-                height={18}
-                className="h-auto w-full object-contain"
+                width={1484}
+                height={308}
+                className="h-auto w-[150px] max-w-full"
               />
             </div>
             <div>
