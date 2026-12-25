@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import type { ReactNode } from "react";
 
 import Footer from "@/components/layout/footer/Footer";
@@ -25,10 +26,70 @@ interface RootLayoutProps {
   children: ReactNode;
 }
 
+function getGtmConfig(rawUrl: string | undefined) {
+  if (!rawUrl) return null;
+
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      return null;
+    }
+
+    const containerId = parsed.searchParams.get("id");
+    const dataLayerName = parsed.searchParams.get("l") || "dataLayer";
+
+    let noscriptUrl: string | null = null;
+    if (
+      containerId &&
+      /^GTM-[A-Z0-9]+$/i.test(containerId) &&
+      parsed.pathname.endsWith("/gtm.js")
+    ) {
+      const ns = new URL(parsed.toString());
+      ns.pathname = ns.pathname.replace(/\/gtm\.js$/, "/ns.html");
+      noscriptUrl = ns.toString();
+    }
+
+    return {
+      scriptUrl: parsed.toString(),
+      noscriptUrl,
+      dataLayerName,
+    };
+  } catch {
+    return null;
+  }
+}
+
 export default function RootLayout({ children }: Readonly<RootLayoutProps>) {
+  const gtm = getGtmConfig(process.env.GTM_URL);
+
   return (
     <html lang="en">
       <body className="relative min-h-screen overflow-x-hidden bg-white text-navy-900 antialiased selection:bg-emerald-brand-200 selection:text-navy-950">
+        {gtm?.noscriptUrl ? (
+          <noscript>
+            <iframe
+              src={gtm.noscriptUrl}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+              title="Google Tag Manager"
+            />
+          </noscript>
+        ) : null}
+        {gtm ? (
+          <Script id="google-tag-manager" strategy="afterInteractive">
+            {`
+              (function(w,d,l,u){
+                w[l]=w[l]||[];
+                w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+                var j=d.createElement('script');
+                j.async=true;
+                j.src=u;
+                d.head.appendChild(j);
+              })(window,document,${JSON.stringify(gtm.dataLayerName)},${JSON.stringify(gtm.scriptUrl)});
+            `}
+          </Script>
+        ) : null}
         <JsonLdScript data={buildRootJsonLd()} />
         <a
           href="#main-content"
